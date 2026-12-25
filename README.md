@@ -36,3 +36,10 @@ Gambar, musik, dan bunyi dibuat dengan kode untuk gim ini. Huruf Lilita One dan 
 - `js/momen.js` Momen Besar tiga ronde
 - `js/tambahan.js` cerita laci Bu Ratih, dua anak, latar belakang, cuplikan semester depan
 - `node tools/uji_orang.mjs 300` memastikan mahasiswa yang lulus tidak kembali sebagai mahasiswa dan cuplikan selalu terjadi
+
+## Rilis 1.2
+
+- Dosen dihitung per tahun mengabdi, mahasiswa per semester. Enam babak per semester ada di `BABAK` (`js/data.js`).
+- `js/jejak.js`: tipe dosen, dukungan orang kampus, dan kursi di ruang orasi.
+- Kesulitan diatur lewat `SEM_AKHIR`, `BENTROK`, `ABAI`, `TULIS`, dan syarat `JENJANG` di `js/data.js`. Cek dengan `node tools/sim.mjs 90`.
+- `node tools/uji_tipe.mjs`: semua tipe dosen muncul dengan seimbang.

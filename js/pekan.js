@@ -5,8 +5,8 @@
 const K = (id, t, x, g, b, o = {}) => ({ id, t, x, g, b, ...o });
 const anak = s => s.kel.anak >= 5, dua = s => s.kel.anak2 >= 3;
 export const SITUASI = [
-  K('uts', 'Pekan UTS', 'Mahasiswa butuh kisi-kisi yang jelas.', 'ajar', { p: -3 }, { pk: 2, pasti: 1 }),
-  K('uas', 'Pekan UAS', 'Lembar jawaban menggunung di meja.', 'ajar', { p: -3.500, a: 8 }, { pk: 5, pasti: 1 }),
+  K('uts', 'Musim UTS', 'Mahasiswa butuh kisi-kisi yang jelas.', 'ajar', { p: -3 }, { pk: 2, pasti: 1 }),
+  K('uas', 'Musim UAS', 'Lembar jawaban menggunung di meja.', 'ajar', { p: -3.500, a: 8 }, { pk: 5, pasti: 1 }),
   K('awalSem', 'Pekan pertama kuliah', 'Kesan pertama menentukan satu semester.', 'ajar', { p: -2.500 }, { pk: 0 }),
   K('visitasi', 'Berkas diperiksa Jumat', 'Mbak Wening mengirim daftar yang kurang.', 'adm', { p: -3, a: 10 }),
   K('sistem', 'Sistem akhirnya normal', 'Langka. Mengurus berkas hari ini cepat sekali.', 'adm', null),
@@ -48,8 +48,8 @@ export function urutan(l) {
     if (l[i - 1] === 'abdi' && l[i] === 'riset') o.push({ i, j: 'lapangan', t: 'Pengabdian lalu riset: bahan segar dari lapangan', baik: 1 });
     if (l[i - 1] === 'promotor' && l[i] === 'dis') o.push({ i, j: 'terarah', t: 'Promotor lalu menulis: arahnya jelas', baik: 1 });
   }
-  if (l[0] === 'adm') o.push({ i: 0, j: 'pagi', t: 'Berkas di awal pekan: cepat selesai', baik: 1 });
-  if (n > 1 && (l[n - 1] === 'rumah' || l[n - 1] === 'teman')) o.push({ i: n - 1, j: 'pulang', t: 'Menutup pekan bersama orang terdekat', baik: 1 });
+  if (l[0] === 'adm') o.push({ i: 0, j: 'pagi', t: 'Berkas dikerjakan paling awal: cepat selesai', baik: 1 });
+  if (n > 1 && (l[n - 1] === 'rumah' || l[n - 1] === 'teman')) o.push({ i: n - 1, j: 'pulang', t: 'Ditutup bersama orang terdekat', baik: 1 });
   for (let i = 2; i < n; i++) if ([l[i], l[i - 1], l[i - 2]].every(k => BERAT.includes(k))) { o.push({ i, j: 'beruntun', t: 'Tiga kegiatan berat beruntun: bisa tumbang', baik: 0 }); break; }
   return o;
 }
@@ -68,12 +68,12 @@ export const FOKUS = {
   terbit: { t: 'Terbit satu karya', x: 'Satu naskah harus lahir semester ini.', cek: s => s.cs.terbit >= 1, isi: s => s.cs.terbit },
   pulang: { t: 'Pulang tepat waktu', x: 'Lima kali untuk orang terdekat.', cek: s => (s.cs.keg.rumah || 0) >= 5, isi: s => (s.cs.keg.rumah || 0) / 5 },
   kelas: { t: 'Kelas yang hidup', x: 'Siapkan kelas empat kali.', cek: s => (s.cs.keg.ajar || 0) >= 4, isi: s => (s.cs.keg.ajar || 0) / 4 },
-  waras: { t: 'Tetap waras', x: 'Energi tidak pernah di bawah 35.', cek: s => s.minEn >= 35, isi: s => s.minEn >= 35 ? s.pk / 6 : 0 },
+  waras: { t: 'Tetap waras', x: 'Energi tidak pernah di bawah 35.', cek: s => s.minEn >= 35, isi: s => s.minEn >= 35 ? Math.max(0, s.pk) / 6 : 0 },
   tabung: { t: 'Menabung', x: 'Tabungan bertambah Rp5 juta.', cek: s => s.u - s.sem0.u >= 5, isi: s => (s.u - s.sem0.u) / 5 },
   turun: { t: 'Turun ke lapangan', x: 'Tiga kali pengabdian.', cek: s => (s.cs.keg.abdi || 0) >= 3, isi: s => (s.cs.keg.abdi || 0) / 3 },
   dampingi: { t: 'Mendampingi mahasiswa', x: 'Empat kali bimbingan.', cek: s => (s.cs.keg.bimbing || 0) >= 4, isi: s => (s.cs.keg.bimbing || 0) / 4 },
   rapi: { t: 'Meja bersih', x: 'Akhiri semester dengan tumpukan di bawah 25%.', cek: s => s.a < 25, isi: s => s.a < 25 ? 1 : .3 },
-  peka: { t: 'Peka keadaan', x: 'Jawab enam kabar pekan.', cek: s => s.cs.jawab >= 6, isi: s => s.cs.jawab / 6 },
+  peka: { t: 'Peka keadaan', x: 'Penuhi enam kabar yang datang.', cek: s => s.cs.jawab >= 6, isi: s => s.cs.jawab / 6 },
 };
 export const LATAR = {
   lulusan: { nama: 'Lulusan terbaik', plus: 'Riset lebih cepat', minus: 'Penolakan terasa lebih berat', ket: 'Nilai Anda sempurna. Sekarang tidak ada lagi yang memberi nilai.' },

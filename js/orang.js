@@ -37,7 +37,7 @@ export const RAHASIA = {
 // bantuan aktif di kedekatan 60
 export const BANTUAN = {
   raka: 'Menggantikan kelas saat Anda tumbang', laksmi: 'Membaca naskah sebelum dikirim, mutunya naik', harun: 'Memberi dukungan di seleksi dan pemilihan', wening: 'Tumpukan berkas tumbuh lebih lambat',
-  jaya: 'Menjaga ruangan tetap tenang, istirahat lebih pulih', dina: 'Riset bersama, naskah lebih cepat', mitra: 'Proyek luar lebih bernilai', pas: 'Semangat turun lebih lambat', ibu: 'Kiriman makanan, energi pulih sedikit setiap pekan', promotor: 'Disertasi lebih terarah', teman: 'Saling jaga saat S3, semangat terjaga',
+  jaya: 'Menjaga ruangan tetap tenang, istirahat lebih pulih', dina: 'Riset bersama, naskah lebih cepat', mitra: 'Proyek luar lebih bernilai', pas: 'Semangat turun lebih lambat', ibu: 'Kiriman makanan, energi pulih sedikit setiap babak', promotor: 'Disertasi lebih terarah', teman: 'Saling jaga saat S3, semangat terjaga',
 };
 export const dekat = (s, k) => (s.dekat && s.dekat[k]) || 0;
 export const bantu = (s, k) => dekat(s, k) >= 60;

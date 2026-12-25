@@ -2,7 +2,7 @@
 //  ORANG KAMPUS — SETELAN & ANGKA
 //  Semua angka keseimbangan dan tautan ada di sini.
 // ============================================================
-export const VERSION = '1.1.0';
+export const VERSION = '1.2.0';
 export const CONFIG = {
   gaId: 'G-2PKSNW6HZV',                                   // isi dengan ID Google Analytics 4 (G-XXXXXXX)
   alamat: 'https://kampus.littlefindsbylia.my.id/',
@@ -15,14 +15,18 @@ export const CONFIG = {
 export const KAMPUS = 'Kampus Wanamerta';
 export const PEKAN = [1, 4, 7, 10, 13, 16], PEKAN_S3 = [2, 6, 11, 16];
 export const SLOT = 4;
-export const SEM_AKHIR = 44;
+export const SEM_AKHIR = 36;          // 18 tahun mengabdi
+export const BENTROK = .5;           // peluang babak bentrok bila babak sebelumnya tidak bentrok (hasilnya sekitar sepertiga)
+export const ABAI = 1.2, TULIS = 9.2;  // beratnya akibat kabar yang terlewat, laju menulis
+export const BABAK = [['Awal Kuliah', '1–3'], ['Mulai Sibuk', '4–6'], ['Musim UTS', '7–9'], ['Paruh Kedua', '10–12'], ['Kejar Tayang', '13–15'], ['Musim UAS', '16']].map(([nama, pekan]) => ({ nama, pekan }));
+export const BABAK_S3 = [['Awal Semester', '1–4'], ['Bab demi Bab', '5–8'], ['Coretan Merah', '9–12'], ['Akhir Semester', '13–16']].map(([nama, pekan]) => ({ nama, pekan }));
 
 export const JENJANG = [
   { nama: 'Tenaga Pengajar', pendek: 'Tenaga Pengajar', gaji: 1 },
   { nama: 'Asisten Ahli', pendek: 'Asisten Ahli', gaji: 1.2, sem: 2, karya: 2, rep: 33 },
   { nama: 'Lektor', pendek: 'Lektor', gaji: 1.55, sem: 4, karya: 10, rep: 44 },
-  { nama: 'Lektor Kepala', pendek: 'Lektor Kepala', gaji: 2.1, sem: 5, karya: 22, rep: 56 },
-  { nama: 'Guru Besar', pendek: 'Guru Besar', gaji: 3.4, sem: 6, karya: 41, rep: 68, s3: 1, top: 1 },
+  { nama: 'Lektor Kepala', pendek: 'Lektor Kepala', gaji: 2.1, sem: 5, karya: 22, rep: 56, dukung: 2 },
+  { nama: 'Guru Besar', pendek: 'Guru Besar', gaji: 3.4, sem: 6, karya: 46, rep: 76, s3: 1, top: 1, dukung: 4 },
 ];
 export const KERJA = {
   negeri:  { nama: 'Kampus negeri', gaji: 4.6, adm: 11, ket: 'Penghasilan stabil. Banyak kepanitiaan, senioritas terasa.', tanda: 'Disarankan' },
@@ -80,7 +84,7 @@ export const AKHIR = {
   pemimpin: { nama: 'Guru Besar, Sang Pemimpin', ket: 'Banyak pintu di kampus ini terbuka karena Anda pernah menahannya untuk orang lain.' },
   seimbang: { nama: 'Guru Besar yang Pulang Jam Lima', ket: 'Tidak paling cepat, tidak paling terkenal. Tapi lampu ruangan Anda padam saat lampu rumah menyala.' },
   favorit: { nama: 'Dosen Favorit Sepanjang Masa', ket: 'Gelar guru besar tidak pernah datang. Yang datang ratusan surat. Anda membaca semuanya.' },
-  lektor: { nama: 'Purnatugas dengan Tenang', ket: 'Anda menutup pintu ruangan, dan mengembalikan kunci dengan gantungan yang baru.' },
+  lektor: { nama: 'Purnatugas dengan Tenang', ket: 'Bingkai terakhir di dinding itu masih kosong. Anda menutup pintu ruangan, dan mengembalikan kunci dengan gantungan yang baru.' },
   jalanBaru: { nama: 'Pintu Lain', ket: 'Hidup baru, meja baru. Kadang, saat hujan, Anda masih mendengar suara koridor yang ramai.' },
   rehat: { nama: 'Rehat Panjang', ket: 'Anda memilih berhenti sejenak sebelum hal yang Anda cintai berubah menjadi hal yang Anda takuti. Kampus akan tetap di sana.' },
 };
@@ -89,6 +93,7 @@ export const LENCANA = {
   inter: ['Menembus Batas', 'Terbit di jurnal internasional'], aa: ['Asisten Ahli', 'Naik jenjang pertama'], lektor: ['Lektor', 'Naik ke Lektor'], lk: ['Lektor Kepala', 'Naik ke Lektor Kepala'], gb: ['Guru Besar', 'Sampai di puncak'],
   doktor: ['Doktor', 'Menyelesaikan S3'], rantau: ['Perantau', 'Kuliah S3 di luar negeri'], fikri: ['Tiga Bulan Menunggu', 'Mendampingi Fikri sampai lulus'], kuota: ['Teman Kuota', 'Memberi nama kucing kampus'],
   hibah: ['Dana Turun', 'Memenangkan hibah'], jabat: ['Kursi Baru', 'Memegang jabatan pertama'], tetap: ['Akhirnya Tetap', 'Dari kontrak menjadi dosen tetap'], nikah: ['Halaman Pertama', 'Menikah'],
+  surat: ['Dari Laci Paling Bawah', 'Membaca lagi surat hari pertama'], penuh: ['Tidak Ada Kursi Kosong', 'Sembilan orang datang di hari terakhir'],
   waras: ['Tetap Waras', 'Satu semester penuh tanpa kelelahan'], sahabat: ['Rahasia Dibagi', 'Menjadi sangat dekat dengan seseorang'], janji10: ['Orang yang Menepati', 'Sepuluh janji ditepati'], fokus5: ['Mata Tertuju', 'Lima fokus semester tercapai'], panggung: ['Seisi Ruangan Diam', 'Momen Besar yang luar biasa'], ratih: ['Untuk yang Betah', 'Membuka laci terkunci'], saudara: ['Tambah Satu Kursi', 'Anak kedua lahir'], bingkai: ['Bingkai Terisi', 'Foto Anda di dinding depan'],
   kasus7: ['Tujuh Kasus', 'Menyelesaikan tujuh Kasus Hari Ini'],
 };

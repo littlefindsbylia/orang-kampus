@@ -260,7 +260,7 @@ export const KEJADIAN = [
   ['Datang dan jawab dengan bangga', '“Masih.” Lalu seorang teman bertanya, “Anakku mau kuliah, boleh tanya-tanya?” Antreannya jadi panjang.', { r: 6, s: 7, e: -3 }, 'jujur'],
   ['Datang sebentar, pulang duluan', 'Makanannya enak. Anda membandingkan diri sepanjang jalan pulang.', { e: -3, s: -3, r: 2 }, 'tunda'],
   ['Istirahat di rumah', 'Hujan turun jam tujuh. Keputusan yang nyaman.', { e: 8 }, 'diri'] ] },
-{ id: 'jalanBaru', t: 'Pintu lain', tmp: 'kafe', npc: 'mitra', bobot: 3, syarat: s => s.sem >= 9 && s.lv >= 1 && s.sm < 82, x: 'Pak Surya menawarkan jabatan tetap di perusahaannya. Gajinya tiga kali lipat. “Anda boleh berpikir seminggu.” Malam itu Anda berjalan mengelilingi kampus yang sudah sepi.', p: [
+{ id: 'jalanBaru', t: 'Pintu lain', tmp: 'kafe', npc: 'mitra', bobot: 3, syarat: s => s.sem >= 9 && s.lv >= 1 && s.sm < 95, x: 'Pak Surya menawarkan jabatan tetap di perusahaannya. Gajinya tiga kali lipat. “Anda boleh berpikir seminggu.” Malam itu Anda berjalan mengelilingi kampus yang sudah sepi.', p: [
   ['Tetap di kampus', 'Lampu satu ruang kelas masih menyala. Tiga mahasiswa belajar bersama di sana. Anda pulang dengan langkah ringan.', { s: 14, r: 3 }, 'ajar'],
   ['Terima, mulai hidup baru', 'Anda menulis surat pengunduran diri, dan butuh empat kali mencoba untuk menulis kalimat pertamanya.', { u: 30 }, 'uang', { khusus: 'jalanBaru' }],
   ['Tawarkan jadi penasihat paruh waktu', 'Dua hari sebulan. Pak Surya setuju, ternyata yang ia cari memang cara berpikir Anda.', { u: 7, e: -5, p: 2, s: 5 }, 'diri', { set: 'mitra' }] ] },

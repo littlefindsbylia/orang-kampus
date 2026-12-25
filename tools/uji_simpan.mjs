@@ -2,7 +2,7 @@
 globalThis.localStorage = { getItem() { return null; }, setItem() { } };
 const P = await import('../js/simpan.js'), I = await import('../js/inti.js');
 for (const [seed, kel, kerja] of [[3, 'anak', 'negeri'], [8, 'lajang', 'kontrak'], [21, 'ibu', 'swasta'], [40, 'pasangan', 'negeri'], [52, 'anak2', 'negeri']]) {
-  const s = I.baru({ nama: 'Tes', jk: 'l', av: { rambut: 'koma', warna: 'hitam', kulit: 1, kaca: '', gaya: 'blazer', baju: 'biru' }, latar: ['', 'desa', 'kantor', 'lulusan'][seed % 4], kerja, kel, seed }); P.S.main = s; let n = 0, z = 0;
+  const s = I.baru({ nama: 'Tes', jk: 'l', av: { rambut: 'koma', warna: 'hitam', kulit: 1, kaca: '', gaya: 'blazer', baju: 'biru' }, latar: ['', 'desa', 'kantor', 'lulusan'][seed % 4], kerja, kel, seed }); s.surat = 'Supaya ada yang tidak menyerah'; P.S.main = s; let n = 0, z = 0;
   while (s.fase !== 'tamat' && n++ < 3000) {
     if (!P.sah(JSON.parse(JSON.stringify(s)))) throw new Error('tidak sah ' + s.fase + JSON.stringify(s.kini));
     if (n % 20 === 0) { const k = P.buatKode(); z = Math.max(z, k.length); if (JSON.stringify(P.bacaKode(k).main) !== JSON.stringify(P.bersih(s))) throw new Error('beda'); }
