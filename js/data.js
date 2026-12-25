@@ -2,9 +2,9 @@
 //  ORANG KAMPUS — SETELAN & ANGKA
 //  Semua angka keseimbangan dan tautan ada di sini.
 // ============================================================
-export const VERSION = '1.0.0';
+export const VERSION = '1.0.1';
 export const CONFIG = {
-  gaId: '',                                   // isi dengan ID Google Analytics 4 (G-XXXXXXX)
+  gaId: 'G-2PKSNW6HZV',                                   // isi dengan ID Google Analytics 4 (G-XXXXXXX)
   alamat: 'https://kampus.littlefindsbylia.my.id/',
   youtube: 'https://www.youtube.com/@kostanggaltua',
   instagram: 'https://www.instagram.com/littlefindsbylia/',

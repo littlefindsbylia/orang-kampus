@@ -8,7 +8,7 @@ Semua tokoh, kampus, dan kejadian adalah rekaan.
 ## Menerbitkan
 1. Settings → Pages → Deploy from a branch → `main` / `(root)` → Save.
 2. Tambahkan catatan DNS CNAME `kampus` ke `littlefindsbylia.github.io`, lalu isi Custom domain `kampus.littlefindsbylia.my.id`.
-3. Isi `CONFIG.gaId` di `js/data.js` dengan ID Google Analytics 4. Selama kosong, tidak ada yang dicatat.
+3. ID Google Analytics 4 sudah terisi di `CONFIG.gaId` (`js/data.js`). Uji lokal dan alamat dengan `?debug` tidak dicatat.
 
 ## Susunan berkas
 - `js/cerita.js`: kejadian, chat, dan masa S3. **Dilema baru cukup ditambah di sini.**
