@@ -3,23 +3,48 @@
 //  Keadaan permainan berupa JSON dengan angka acak ber-seed, jadi memuat ulang tidak mengubah nasib.
 // ============================================================
 import * as D from './data.js';
-import { KEJADIAN, KEJADIAN_S3, CHAT, CHAT_S3, TOKOH } from './cerita.js';
+import { KEJADIAN as K0, KEJADIAN_S3 as K1, CHAT, CHAT_S3, TOKOH, WISUDA } from './cerita.js';
+import { TAMBAHAN, TAMBAHAN_S3, CUPLIK } from './tambahan.js';
+import { ANGKATAN, PERAN, KET_PERAN, KERJA_ALUMNI, UMUR_MAKS, kunciMhs, uraiMhs, bantu, dekat } from './orang.js';
+import { SITUASI, SITUASI_S3, cariSituasi, urutan, JANJI, FOKUS } from './pekan.js';
+import { MOMEN } from './momen.js';
 
+const KEJADIAN = [...K0, ...TAMBAHAN], KEJADIAN_S3 = [...K1, ...TAMBAHAN_S3];
 const cari = {}; for (const k of [...KEJADIAN, ...KEJADIAN_S3]) cari[k.id] = k; const cariChat = {}; for (const c of [...CHAT, ...CHAT_S3]) cariChat[c.id] = c;
 const jepit = (v, a = 0, b = 100) => Math.max(a, Math.min(b, v));
 export function acak(s) { s.rng = (s.rng + 0x6D2B79F5) | 0; let t = Math.imul(s.rng ^ (s.rng >>> 15), 1 | s.rng); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
 const antara = (s, a, b) => a + Math.floor(acak(s) * (b - a + 1));
 const ambil = (s, l) => l[Math.floor(acak(s) * l.length)];
 
-export function baru({ nama, jk, tokoh, kerja, kel, seed }) {
+export function baru({ nama, jk, tokoh = 0, av = null, latar = '', kerja, kel, seed }) {
   const s = {
     v: 1, nama: (nama || 'Bima').trim().slice(0, 16), jk, tokoh, kerja, tetap: kerja !== 'kontrak', rng: seed | 0, giliran: 0, sem: 1, pk: 0,
     en: 78, u: 6, r: 58, p: 24, sm: 62, a: 12, lv: 0, lvSem: 0, karya: 0, top: 0, naskah: null, rak: [], kirim: [], terbit: [], tolakan: 0, hibah: null,
-    kel: { jenis: kel, pas: kel === 'pasangan' || kel === 'anak', anak: kel === 'anak' ? 6 : 0, ibu: kel === 'ibu' },
+    kel: { jenis: kel, pas: ['pasangan', 'anak', 'anak2'].includes(kel), anak: kel === 'anak' ? 6 : kel === 'anak2' ? 7 : 0, anak2: kel === 'anak2' ? 3 : 0, ibu: kel === 'ibu' }, av, latar,
     s3: { st: 'belum', jalur: '', bhs: 0, dis: 0, sem: 0, ikut: false, coba: 0, arah: 0 }, jab: [], pernahJab: [], flag: {}, antre: [], pernah: [], pernahChat: [],
     tag: {}, tagSem: {}, sem0: null, lelah: 0, minEn: 100, sakit: 0, ajarSem: 0, ajar: 0, abdi: 0, agendaLalu: null, fase: 'kartu', kini: [], kabar: [], riwayat: [], lencana: [], akhir: null, tamatGB: false, laporan: null,
   };
+  if (latar === 'lulusan') s.r -= 6; if (latar === 'kantor') s.u += 10; if (latar === 'desa') { s.u -= 3; s.r += 6; } if (latar === 'guru') s.p -= 4; if (latar === 'penulis') s.u -= 4;
+  bidang(s); s.mhs = { mira: isiPeran(s, 0, -1), tegar: isiPeran(s, 0, -2), nabila: isiPeran(s, 0, 1), fikri: isiPeran(s, 0, -5) }; s.mhs.nabila.lulus = 11; s.mhs.tegar.lulus = 9 + antara(s, 0, 2); s.mhs.fikri.lulus = 9;
   s.kini = [{ k: 'kej', id: 'awal' }]; s.sem0 = potret(s); beri(s, 'mulai'); return s;
+}
+// bagian keadaan yang ditambahkan di versi 1.1
+function bidang(s) { const b = { dekat: { raka: 22, laksmi: 12, harun: 15, wening: 20, jaya: 20, ...(s.kel.pas ? { pas: 50 } : {}), ...(s.kel.anak ? { anak: 50 } : {}), ...(s.kel.anak2 ? { adik: 50 } : {}), ...(s.kel.ibu ? { ibu: 50 } : {}) }, kenang: {}, alumni: [], wisuda: [], janji: [], janjiOk: 0, janjiPutus: 0, situasi: [], sitLalu: [], fokus: null, fokusOk: 0, cs: csBaru(), cuplik: null, rahasiaBaru: 0 }; for (const k in b) if (s[k] === undefined) s[k] = b[k]; }
+const csBaru = () => ({ keg: {}, terbit: 0, jawab: 0, janji: 0 });
+const isiPeran = (s, i, masuk) => ({ i, masuk, lulus: masuk + antara(s, 8, 12) });
+// simpanan versi 1.0 dilengkapi supaya bisa dilanjutkan tanpa mengulang
+export function naikkan(s) {
+  if (!s || typeof s !== 'object' || s.mhs) return s; const k = s.kel; if (k.anak2 === undefined) k.anak2 = 0; if (s.latar === undefined) s.latar = ''; if (s.av === undefined) s.av = null; bidang(s);
+  s.mhs = {}; for (const p of PERAN) { const lama = s.sem > 6, tunggu = s.antre.some(a => a.id.startsWith(p) && !cari[a.id]?.orang?.includes('alumni')); if (!lama || tunggu) { s.mhs[p] = isiPeran(s, 0, Math.min(s.sem - 5, -1)); s.mhs[p].lulus = s.sem + (tunggu ? 5 : 3); s.mhs[p].masuk = s.mhs[p].lulus - 10; } else { s.alumni.push({ k: p, sem: s.sem - 1, kerja: antara(s, 0, KERJA_ALUMNI.length - 1) }); s.mhs[p] = isiPeran(s, 1, s.sem - antara(s, 0, 3)); } }
+  if (s.flag.fikriLulus && s.mhs.fikri.i === 0) { s.alumni.push({ k: 'fikri', sem: s.sem, kerja: 0 }); s.mhs.fikri = isiPeran(s, 1, s.sem - 1); }
+  s.kini = s.kini.map(c => c.id === 'sidangS3' ? momenBaru(s, 'disertasi') : c).filter(c => c.k === 'chat' ? c.id === 'wisuda' || cariChat[c.id] : c.k === 'kej' ? cari[c.id] : true); s.antre = s.antre.filter(q => cari[q.id]); if (s.fase === 'agenda') pilihSituasi(s); return s;
+}
+export const umurMhs = (s, p) => s.sem - s.mhs[p].masuk + 1;
+// siapa sebenarnya di balik kode tokoh: 'raka', '@mira' (pengisi peran sekarang), 'mira3', '@alumni'
+export function orang(s, id, d) {
+  let k = id; if (id === '@alumni') k = d && d.key; else if (id && id[0] === '@') k = kunciMhs(id.slice(1), s.mhs[id.slice(1)].i); const m = uraiMhs(k);
+  if (m) { const o = ANGKATAN[m.p][m.i % ANGKATAN[m.p].length], al = s.alumni.find(a => a.k === k), rekan = k === 'nabila' && s.pernah.includes('nabila3'); return { key: k, nama: o.nama, ket: rekan ? 'dosen, dulu mahasiswa Anda' : al ? 'alumni, ' + KERJA_ALUMNI[al.kerja] : KET_PERAN[m.p], w: rekan ? { ...o.w, muda: 0, gaya: 'blazer' } : o.w, mhs: !al, alumni: !!al, kerja: al ? KERJA_ALUMNI[al.kerja] : '' }; }
+  const t = TOKOH[k]; if (!t) return null; let ket = t.ket; if (k === 'harun' && (s.pernahJab || []).includes('kaprodi')) ket = 'dosen senior'; if (s.flag[k + 'Purna']) ket += ', purnatugas'; if (k === 'dina' && s.sem > 14) ket = 'rekan dosen'; return { key: k, nama: isi(s, t.nama), ket, w: t.w };
 }
 const potret = s => ({ en: s.en, u: s.u, r: s.r, p: s.p, karya: s.karya });
 export function beri(s, id) { if (!s.lencana.includes(id)) { s.lencana.push(id); (s.lencanaBaru = s.lencanaBaru || []).push(id); } }
@@ -45,12 +70,13 @@ export function gaji(s) {
   if (diS3(s)) return s.s3.jalur === 'ln' ? 8.4 : D.KERJA[s.kerja].gaji * D.JENJANG[s.lv].gaji * .85 + 1.2;
   return D.KERJA[s.tetap && s.kerja === 'kontrak' ? 'swasta' : s.kerja].gaji * D.JENJANG[s.lv].gaji + (s.s3.st === 'lulus' ? .8 : 0) + (s.kel.pas ? 1.1 : 0) + s.jab.reduce((n, j) => n + D.JABATAN[j.id].gaji, 0);
 }
-export function biaya(s) { const k = s.kel; const g0 = D.KERJA[s.tetap && s.kerja === 'kontrak' ? 'swasta' : s.kerja].gaji; let b = 3.7 + (k.pas ? 1.3 : 0) + (k.anak ? 1.1 : 0) + (k.ibu ? .8 : 0) + g0 * (D.JENJANG[s.lv].gaji - 1) * .72 + (s.flag.rumah ? .8 : 0) + Math.max(0, s.u - 25) * .035; if (diS3(s) && s.s3.jalur === 'ln') b = 6.4 + (s.s3.ikut ? 1.7 : k.pas || k.ibu ? .8 : 0); return b; }
+export function biaya(s) { const k = s.kel; const g0 = D.KERJA[s.tetap && s.kerja === 'kontrak' ? 'swasta' : s.kerja].gaji; let b = 3.7 + (k.pas ? 1.3 : 0) + (k.anak ? 1.1 : 0) + (k.anak2 ? .9 : 0) + (s.latar === 'desa' ? .5 : 0) + (k.ibu ? .8 : 0) + g0 * (D.JENJANG[s.lv].gaji - 1) * .72 + (s.flag.rumah ? .8 : 0) + Math.max(0, s.u - 25) * .035; if (diS3(s) && s.s3.jalur === 'ln') b = 6.4 + (s.s3.ikut ? 1.7 : k.pas || k.ibu ? .8 : 0); return b; }
 
 // ---------- teks ----------
-export function isi(s, t) {
+export function isi(s, t, d) {
   const L = s.jk === 'l', pas = L ? 'Kirana' : 'Arga';
-  return String(t).replace(/\{Pak\}/g, L ? 'Pak' : 'Bu').replace(/\{nama\}/g, s.nama).replace(/\{pas\}/g, pas).replace(/\{anak\}/g, 'Banyu');
+  return String(t).replace(/\{Pak\}/g, L ? 'Pak' : 'Bu').replace(/\{nama\}/g, s.nama).replace(/\{pas\}/g, pas).replace(/\{anak\}/g, 'Banyu').replace(/\{adik\}/g, 'Laras').replace(/\{Ayah\}/g, L ? 'Ayah' : 'Ibu')
+    .replace(/\{(mira|tegar|nabila|fikri)\}/g, (_, p) => orang(s, '@' + p).nama).replace(/\{(alumni|orang)\}/g, () => d && d.key ? orang(s, d.key).nama : 'seorang alumni').replace(/\{kerja\}/g, () => (d && d.key && orang(s, d.key).kerja) || 'bekerja di kota lain');
 }
 const JUDUL_A = ['Harga Cabai', 'Antrean Kantin', 'Warung Kecil', 'Angkutan Kota', 'Pasar Malam', 'Kebiasaan Menabung', 'Grup Keluarga', 'Petani Muda', 'Toko Daring', 'Koperasi Desa', 'Sampah Plastik', 'Bahasa Ibu', 'Perantau Muda', 'Kebun Kota', 'Uang Saku'];
 const JUDUL_B = ['dan Cara Orang Mengambil Keputusan', 'di Mata Generasi Baru', 'dan Rasa Percaya', 'Sebelum dan Sesudah Hujan', 'sebagai Ruang Belajar', 'dan Ketahanan Keluarga', 'di Kota yang Tumbuh', 'dan Kejujuran Sehari-hari'];
@@ -63,7 +89,7 @@ export function terap(s, ef = {}) {
   const rd = v => v > 0 ? v * (1 - Math.max(0, s.r - 40) / 78) : v;
   ub('en', ef.e); ub('u', ef.u, -50, 9999); ub('r', rd(ef.r || 0)); ub('p', pd(ef.p || 0)); ub('sm', ef.s); ub('a', ef.a, 0, 100);
   if (ef.n) { if (!s.naskah && ef.n > 0) mulaiNaskah(s); if (s.naskah) { s.naskah.prog = jepit(s.naskah.prog + ef.n); d.n = ef.n; } }
-  if (ef.k) { s.karya += ef.k; d.k = ef.k; s.terbit.push({ judul: ef.k > 1 ? 'Buku ajar' : 'Karya bersama', j: 'buku', sem: s.sem }); beri(s, 'terbit1'); }
+  if (ef.k) { s.karya += ef.k; if (s.cs) s.cs.terbit++; d.k = ef.k; s.terbit.push({ judul: ef.k > 1 ? 'Buku ajar' : 'Karya bersama', j: 'buku', sem: s.sem }); beri(s, 'terbit1'); }
   if (ef.d) { s.s3.dis = jepit(s.s3.dis + ef.d); d.d = ef.d; }
   return d;
 }
@@ -84,19 +110,20 @@ const SIS = {
     p: [['Ajukan yang besar', 'Tiga malam, dua puluh halaman, satu tabel anggaran yang akhirnya seimbang. Hasilnya semester depan.', { e: -10 }, 'ambisi', { khusus: 'hibah', besar: 1 }], ['Ajukan yang kecil', 'Ringkas dan masuk akal. Hasilnya semester depan.', { e: -5 }, 'diri', { khusus: 'hibah', besar: 0 }], ['Lewati tahun ini', 'Anda mencatat tanggalnya untuk tahun depan.', { e: 2 }, 'tolak']] }),
   hibahHasil: (s, d) => d.ok ? ({ t: 'Nama Anda ada di daftar', tmp: 'ruang', rayakan: 1, x: `Pengumuman hibah keluar tengah malam. Anda menggulir daftar pelan-pelan, dan menemukan nama sendiri di nomor 47. Riset Anda didanai.`, p: [['Ajak mahasiswa jadi tim', 'Tiga mahasiswa belajar meneliti sungguhan. Laporannya memang banyak, tapi ada yang membantu.', { u: d.besar ? 5 : 2, r: 4, p: 3, a: 10, s: 5 }, 'tolong'], ['Kerjakan dengan tim kecil', 'Cepat dan rapi. Kuitansi parkir pun Anda simpan.', { u: d.besar ? 7 : 3, p: 3, a: 14, s: 4, n: 12 }, 'ambisi']] })
     : ({ t: 'Nomor 47 bukan Anda', tmp: 'malam', x: 'Pengumuman hibah keluar tengah malam. Anda menggulir daftar sampai akhir, lalu sekali lagi dari awal. Tidak ada.', p: [['Minta catatan penilai', '“Ide kuat, anggaran kurang jelas.” Sekarang Anda tahu persis apa yang harus diperbaiki.', { s: 2, p: 1 }, 'jujur', { set: 'hibahBelajar' }], ['Tidur', 'Keputusan terbaik yang bisa diambil pada jam segini.', { e: 6 }, 'diri']] }),
+  fokus: (s, d) => ({ t: 'Fokus semester ' + s.sem, tmp: 'ruang', x: 'Satu semester, satu hal yang benar-benar Anda jaga. Kalau tercapai, Anda memulai semester berikutnya dengan tenaga dan nama baik yang lebih kuat.', p: d.l.map(f => [FOKUS[f].t, '', {}, '', { khusus: 'fokus', f, ket: FOKUS[f].x }]) }),
   tetap: s => ({ t: 'Seleksi dosen tetap', tmp: 'rapat', npc: 'wening', x: 'Mbak Wening berlari ke ruangan Anda. “{Pak}! Seleksi dosen tetap dibuka. Tenggatnya pekan ini!”',
-    p: [['Ikut, bersiap habis-habisan', 'Nama Anda di urutan kedua dari dua kursi. Mbak Wening menangis lebih dulu daripada Anda.', { e: -9, s: 16, p: 4 }, 'ambisi', { khusus: 'tetap', coba: [Math.min(.9, .3 + s.p / 160 + s.karya * .05 + (s.flag.pernahSeleksi ? .22 : 0)), 'Selisih nilainya setengah angka. Pak Harun berkata, “Tahun depan kursinya milik Anda.”', { e: -9, s: -6, p: 2 }] }], ['Tahun depan saja, belum siap', 'Anda menandai kalender. Mbak Wening mencatat tanggalnya juga, untuk jaga-jaga.', { e: 2 }, 'tunda']] }),
-  tawaranS3: s => ({ t: 'Lanjut S3?', tmp: 'kafe', npc: 'laksmi', x: `“Kapan kamu sekolah lagi?” tanya Bu Laksmi. Jalan menuju guru besar melewati S3. Ada dua pintu: dalam negeri yang dekat, atau luar negeri yang jauh.${s.kel.ibu ? ' Anda teringat Ibu di rumah.' : s.kel.pas ? ' Anda teringat {pas}.' : ''}`,
-    p: [['Dalam negeri', 'Diterima. Promotor Anda, Prof. Hedda, sedang mengajar di sini beberapa tahun. Kampus tetap akan memanggil, dan rumah tetap dekat.', { s: 6 }, 'rumah', { khusus: 's3dn' }], ['Luar negeri', 'Langkah pertama: tes bahasa. Buku latihannya setebal bantal. Agenda baru terbuka: Latihan bahasa.', { u: -.6, s: 5 }, 'ambisi', { khusus: 's3ln' }], ['Belum sekarang', '“Jangan terlalu lama,” kata beliau. “Pintunya tetap ada, lututnya yang berubah.”', {}, 'tunda']] }),
-  tesBahasa: (s, d) => d.ok ? ({ t: 'Skor bahasa: ' + d.skor.toFixed(1).replace('.', ','), tmp: 'ruang', rayakan: 1, x: `Skor yang diminta 6,5. Anda mendapat ${d.skor.toFixed(1).replace('.', ',')}. Lalu datang dua surat: beasiswa diterima, dan Prof. Hedda bersedia menjadi promotor. Berangkatnya dua bulan lagi.`,
-    p: s.kel.pas ? [['Berangkat bersama keluarga', 'Empat koper, satu rice cooker, dan orang-orang yang membuat tempat mana pun terasa seperti rumah.', { u: -5, r: 9, s: 9 }, 'rumah', { khusus: 'berangkat', ikut: 1 }], ['Berangkat sendiri dulu', 'Di bandara, pelukan itu lebih lama dari antrean pemeriksaannya.', { u: -2, r: -7, s: 3 }, 'ambisi', { khusus: 'berangkat' }], ['Batalkan, pilih dalam negeri', 'Anda memilih dekat. Bu Laksmi mengangguk. “Itu juga keputusan besar.”', { r: 9, s: 3 }, 'rumah', { khusus: 's3dn' }]]
-      : [['Berangkat', s.kel.ibu ? 'Ibu memasukkan sambal ke koper tiga kali, dan Anda mengeluarkannya dua kali. Saudara Anda berjanji menjaga beliau.' : 'Raka mengantar sampai bandara. “Jangan pulang tanpa gelar. Eh, pulang saja, gelarnya menyusul.”', { u: -2, s: 9, r: s.kel.ibu ? -6 : 0 }, 'ambisi', { khusus: 'berangkat' }], ['Batalkan, pilih dalam negeri', 'Anda memilih dekat. Tidak ada yang perlu dijelaskan kepada siapa pun.', { r: 6, s: 3 }, 'rumah', { khusus: 's3dn' }]] })
-    : ({ t: 'Skor bahasa: ' + d.skor.toFixed(1).replace('.', ','), tmp: 'malam', x: `Skor yang diminta 6,5. Anda mendapat ${d.skor.toFixed(1).replace('.', ',')}. Bagian menulisnya paling rendah, padahal itu pekerjaan Anda.`,
+    p: [['Ikut, masuk ke ruang uji', '', { e: -5 }, 'ambisi', { khusus: 'momen', m: 'mengajar' }], ['Tahun depan saja, belum siap', 'Anda menandai kalender. Mbak Wening mencatat tanggalnya juga, untuk jaga-jaga.', { e: 2 }, 'tunda']] }),
+  tawaranS3: s => ({ t: 'Lanjut S3?', tmp: 'kafe', npc: s.flag.laksmiPurna ? 'harun' : 'laksmi', x: `“Kapan sekolah lagi?” tanya ${s.flag.laksmiPurna ? 'Pak Harun' : 'Bu Laksmi'}. Jalan menuju guru besar melewati S3. Ada dua pintu: dalam negeri yang dekat, atau luar negeri yang jauh.${s.kel.ibu ? ' Anda teringat Ibu di rumah.' : s.kel.pas ? ' Anda teringat {pas}.' : ''}`,
+    p: [['Dalam negeri', 'Diterima. Promotor Anda, Prof. Hedda, sedang mengajar di sini beberapa tahun. Kampus tetap akan memanggil, dan rumah tetap dekat.', { s: 6 }, 'rumah', { khusus: 's3dn' }], ['Luar negeri', 'Langkah pertama: tes bahasa. Buku latihannya setebal bantal. Agenda baru terbuka: Latihan bahasa.', { u: -.6, s: 5 }, 'ambisi', { khusus: 's3ln' }], ['Belum sekarang', '“Jangan terlalu lama. Pintunya tetap ada, lututnya yang berubah.”', {}, 'tunda']] }),
+  tesBahasa: (s, d) => d.ok ? ({ t: 'Skor bahasa: ' + d.skor.toFixed(1).replace('.', ','), tmp: 'ruang', rayakan: 1, x: `Skor yang diminta 6,5. Anda mendapat ${d.skor.toFixed(1).replace('.', ',')}. Tinggal satu pintu lagi: wawancara beasiswa, dengan Prof. Hedda di antara pewawancaranya.`, p: [['Masuk ke wawancara', '', {}, 'ambisi', { khusus: 'momen', m: 'beasiswa' }], ['Batalkan, pilih dalam negeri', 'Anda memilih dekat. Tidak ada yang perlu dijelaskan kepada siapa pun.', { r: 6, s: 3 }, 'rumah', { khusus: 's3dn' }]] })
+    : SIS.tesGagal(s, d),
+  berangkat: s => ({ t: 'Dua bulan lagi', tmp: 'rumah', npc: s.kel.pas ? 'pas' : s.kel.ibu ? 'ibu' : 'raka', x: s.kel.anak2 ? 'Tiketnya sudah ada di meja. {anak} mencari negaranya di peta. {adik} bertanya apakah ikannya boleh ikut.' : 'Tiketnya sudah ada di meja. Kopernya sudah terbuka. Yang belum diputuskan hanya satu hal, dan itu yang paling penting.',
+    p: s.kel.pas ? [[s.kel.anak2 ? 'Berangkat berempat' : s.kel.anak ? 'Berangkat bertiga' : 'Berangkat berdua', 'Empat koper, satu rice cooker, dan orang-orang yang membuat tempat mana pun terasa seperti rumah.', { u: -5, r: 9, s: 9 }, 'rumah', { khusus: 'berangkat', ikut: 1 }], ['Berangkat sendiri dulu', 'Di bandara, pelukan itu lebih lama dari antrean pemeriksaannya.', { u: -2, r: -7, s: 3 }, 'ambisi', { khusus: 'berangkat' }], ['Batalkan, pilih dalam negeri', 'Anda memilih dekat. Raka mengangguk. “Itu juga keputusan besar.”', { r: 9, s: 3 }, 'rumah', { khusus: 's3dn' }]]
+      : [['Berangkat', s.kel.ibu ? 'Ibu memasukkan sambal ke koper tiga kali, dan Anda mengeluarkannya dua kali. Saudara Anda berjanji menjaga beliau.' : 'Raka mengantar sampai bandara. “Jangan pulang tanpa gelar. Eh, pulang saja, gelarnya menyusul.”', { u: -2, s: 9, r: s.kel.ibu ? -6 : 0 }, 'ambisi', { khusus: 'berangkat' }], ['Batalkan, pilih dalam negeri', 'Anda memilih dekat. Tidak ada yang perlu dijelaskan kepada siapa pun.', { r: 6, s: 3 }, 'rumah', { khusus: 's3dn' }]] }),
+  tesGagal: (s, d) => ({ t: 'Skor bahasa: ' + d.skor.toFixed(1).replace('.', ','), tmp: 'malam', x: `Skor yang diminta 6,5. Anda mendapat ${d.skor.toFixed(1).replace('.', ',')}. Bagian menulisnya paling rendah, padahal itu pekerjaan Anda.`,
       p: [['Latihan lagi, tes semester depan', 'Anda mulai bermimpi dalam bahasa asing. Tata bahasanya tetap salah.', { s: 1, u: -.5 }, 'ambisi'], ['Belok ke S3 dalam negeri', 'Kadang jalan yang lebih dekat bukan jalan yang lebih mudah, hanya lebih pas.', { s: 4 }, 'diri', { khusus: 's3dn' }]] }),
-  sidangS3: () => ({ t: 'Sidang disertasi', tmp: 'sidang', npc: 'promotor', rayakan: 1, x: 'Lima penguji, dua jam, dan satu gelas air yang tidak berani Anda sentuh. Pertanyaan terakhir dari Prof. Hedda: “Apa yang berubah dari dirimu selama ini?”',
-    p: [['“Saya jadi lebih nyaman tidak tahu.”', 'Ruangan hening, lalu ia tersenyum. “Selamat, Doktor.”', { s: 18, p: 8, r: 5 }, 'jujur', { khusus: 'lulusS3' }], ['“Saya belajar meminta tolong.”', 'Ines bertepuk tangan dari belakang, terlalu cepat dan terlalu keras. “Selamat, Doktor.”', { s: 18, p: 6, r: 10 }, 'jujur', { khusus: 'lulusS3' }]] }),
-  jabatan: (s, d) => { const j = D.JABATAN[d.id]; const T = { kaprodi: ['Kursi ketua program studi', 'harun', 'Pak Harun merapikan mejanya. “Masa tugas saya selesai. Rekan-rekan menyebut nama {Pak} {nama}.” Kursinya empuk, tumpukan mapnya tinggi.'], pusat: ['Memimpin pusat riset', 'laksmi', '“Pusat riset butuh orang yang mau menyiram, bukan cuma memetik,” kata Bu Laksmi. Ruangannya kecil, idenya besar.'], asosiasi: ['Panggilan dari asosiasi', 'raka', 'Musyawarah asosiasi dosen mencari pengurus baru. Raka sudah menulis nama Anda di papan sebelum Anda sempat menunduk.'], dekan: ['Pemilihan dekan', 'laksmi', 'Tiga nama calon dekan. Salah satunya Anda. Satu fakultas, ribuan mahasiswa, dan ratusan rapat.'], komisaris: ['Seleksi komisaris', 'mitra', 'Perusahaan daerah membuka seleksi terbuka untuk komisaris dari kalangan akademisi. Pak Surya mendorong Anda mendaftar. Honornya besar, begitu juga tanggung jawabnya.'] }[d.id];
-    return { t: T[0], tmp: 'rapat', npc: T[1], x: T[2] + ` Tugas ini memakai satu agenda setiap pekan selama ${j.lama} semester.`, p: [[d.id === 'dekan' || d.id === 'komisaris' ? 'Maju' : 'Terima', d.id === 'komisaris' ? 'Lolos seleksi. Di rapat pertama Anda bertanya hal sederhana yang ternyata belum pernah ditanyakan.' : 'Tepuk tangan, jabat tangan, dan 14 grup percakapan baru dalam satu jam.', { p: 4, e: -4, s: 4 }, 'ambisi', { khusus: 'jabat', id: d.id, coba: d.id === 'dekan' || d.id === 'komisaris' ? [Math.min(.9, .35 + s.p / 170), 'Yang terpilih orang lain, dan ia memang baik. Ia meminta Anda tetap memberi masukan.', { p: 1, s: -2 }] : undefined }], ['Belum, ada yang lebih penting sekarang', 'Mereka mengerti. Anda pulang dengan agenda yang tetap milik sendiri.', { e: 3, s: 3 }, 'tolak']] }; },
+  jabatan: (s, d) => { const j = D.JABATAN[d.id]; const T = { kaprodi: ['Kursi ketua program studi', 'harun', 'Pak Harun merapikan mejanya. “Masa tugas saya selesai. Rekan-rekan menyebut nama {Pak} {nama}.” Kursinya empuk, tumpukan mapnya tinggi.'], pusat: ['Memimpin pusat riset', 'raka', '“Pusat riset butuh orang yang mau menyiram, bukan cuma memetik,” kata Raka. Ruangannya kecil, idenya besar.'], asosiasi: ['Panggilan dari asosiasi', 'raka', 'Musyawarah asosiasi dosen mencari pengurus baru. Raka sudah menulis nama Anda di papan sebelum Anda sempat menunduk.'], dekan: ['Pemilihan dekan', 'harun', 'Tiga nama calon dekan. Salah satunya Anda. Satu fakultas, ribuan mahasiswa, dan ratusan rapat.'], komisaris: ['Seleksi komisaris', 'mitra', 'Perusahaan daerah membuka seleksi terbuka untuk komisaris dari kalangan akademisi. Pak Surya mendorong Anda mendaftar. Honornya besar, begitu juga tanggung jawabnya.'] }[d.id];
+    return { t: T[0], tmp: 'rapat', npc: T[1], x: T[2] + ` Tugas ini memakai satu agenda setiap pekan selama ${j.lama} semester.`, p: [d.id === 'dekan' ? ['Maju, masuk ke debat calon', '', {}, 'ambisi', { khusus: 'momen', m: 'dekan' }] : [d.id === 'komisaris' ? 'Maju' : 'Terima', d.id === 'komisaris' ? 'Lolos seleksi. Di rapat pertama Anda bertanya hal sederhana yang ternyata belum pernah ditanyakan.' : 'Tepuk tangan, jabat tangan, dan 14 grup percakapan baru dalam satu jam.', { p: 4, e: -4, s: 4 }, 'ambisi', { khusus: 'jabat', id: d.id, coba: d.id === 'komisaris' ? [Math.min(.9, .35 + s.p / 170), 'Yang terpilih orang lain, dan ia memang baik. Ia meminta Anda tetap memberi masukan.', { p: 1, s: -2 }] : undefined }], ['Belum, ada yang lebih penting sekarang', 'Mereka mengerti. Anda pulang dengan agenda yang tetap milik sendiri.', { e: 3, s: 3 }, 'tolak']] }; },
   jabSelesai: (s, d) => ({ t: 'Masa jabatan selesai', tmp: 'rapat', x: `Masa tugas Anda sebagai ${D.JABATAN[d.id].nama} selesai. Di laci terakhir ada catatan dari penerus Anda: “Terima kasih sudah meninggalkan tempat ini lebih rapi.”`, p: [['Serahkan semua dengan rapi', 'Tiga map, satu daftar nomor penting, dan satu pesan: jangan lupa makan siang.', { p: 4, r: 4, s: 5, e: 4 }, 'tolong'], ['Pulang dan tidur sepuluh jam', 'Bangun-bangun, tidak ada satu pun rapat. Aneh. Indah.', { e: 18, s: 6 }, 'diri']] }),
   sakit: s => ({ t: 'Badan mengambil alih', tmp: 'rumah', npc: s.kel.pas ? 'pas' : s.kel.ibu ? 'ibu' : 'raka', x: `Anda tidak bisa bangun dari tempat tidur. Bukan malas, badan Anda memang berhenti. Dokter berkata: istirahat penuh. ${s.kel.pas ? '{pas}' : s.kel.ibu ? 'Ibu' : 'Raka'} sudah mematikan HP Anda.`,
     p: [['Istirahat sungguhan', 'Hari pertama gelisah. Hari ketiga Anda mendengar burung di pohon depan. Ternyata selama ini ada burung.', { e: 52, s: 12, p: -3, a: 12 }, 'diri'], ['Tetap kerja sedikit dari tempat tidur', 'Balasan Anda penuh salah ketik. Pulihnya dua kali lebih lama.', { e: 30, s: -4, a: 2, p: -1 }, 'ambisi'], ...(s.sakit >= 2 ? [['Ambil rehat panjang dari semuanya', 'Anda menulis surat dengan tangan. Tangannya gemetar, lalu tenang.', { e: 60 }, 'diri', { khusus: 'rehat', ket: 'Mengakhiri perjalanan ini' }]] : [])] }),
@@ -104,27 +131,52 @@ const SIS = {
 };
 export function peluang(s, k, mutu = s.naskah ? mutuNaskah(s) : 40) { return jepit(.42 + (mutu - D.JURNAL[k].minta) / 58, .06, .95); }
 const peluangTeks = (s, k) => { const p = peluang(s, k); return p > .75 ? 'tinggi' : p > .5 ? 'lumayan' : p > .28 ? 'kecil' : 'tipis sekali'; };
-function mutuNaskah(s) { return 32 + s.lv * 7 + (s.s3.st === 'lulus' ? 14 : diS3(s) ? 8 : 0) + (s.sm - 50) * .12 + Math.min(10, s.terbit.length * 1.1) + s.naskah.mutu + (s.hibah === 'jalan' ? 5 : 0); }
+function mutuNaskah(s) { return 32 + s.lv * 7 + (s.s3.st === 'lulus' ? 14 : diS3(s) ? 8 : 0) + (s.sm - 50) * .12 + Math.min(10, s.terbit.length * 1.1) + s.naskah.mutu + (s.hibah === 'jalan' ? 5 : 0) + (bantu(s, 'laksmi') ? 6 : 0) + (s.latar === 'penulis' ? 7 : 0); }
 
 // kartu yang sedang tampil, siap digambar
+const chatDari = c => c.id === 'wisuda' ? { d: '@alumni', x: WISUDA[c.v][0], l: WISUDA[c.v][0], p: WISUDA[c.v][1] } : cariChat[c.id];
+const isiMomen = (v, g) => typeof v === 'object' ? v[g] ?? Object.values(v)[0] : v;
 export function kartu(s) {
-  const c = s.kini[0]; if (!c) return null;
-  if (c.k === 'chat') { const q = cariChat[c.id], L = lelahkah(s); return { k: 'chat', id: c.id, dari: q.d, x: isi(s, L ? q.l : q.x), lelah: L, p: q.p.map(o => ({ label: isi(s, o[0]), kunci: !!o[4] && s.en < 22 })) }; }
+  const c = s.kini[0]; if (!c) return null; const T = t => isi(s, t, c.d);
+  if (c.k === 'chat') { const q = chatDari(c), L = lelahkah(s); return { k: 'chat', id: c.id, orang: orang(s, q.d, c.d), x: T(L ? q.l : q.x), lelah: L, p: q.p.map(o => ({ label: T(o[0]), kunci: !!o[4] && s.en < 22 })) }; }
+  if (c.k === 'momen') { const m = MOMEN[c.id], r = m.ronde[c.d.r]; return { k: 'momen', id: c.id, t: T(m.t), tmp: m.tmp, orang: orang(s, s.flag[m.npc + 'Purna'] ? 'harun' : m.npc), x: T(isiMomen(r.x, c.d.g)), ronde: c.d.r + 1, rayu: m.rayu, skor: c.d.n / 9, lelah: false, p: r.p.map(o => ({ label: T(o[0]), ket: '', kunci: false })) }; }
+  if (c.k === 'momenAkhir') { const m = MOMEN[c.id], h = m.akhir[c.d.h]; return { k: 'kej', id: c.id + 'Akhir', momen: c.id, hasilMomen: c.d.h, t: { baik: 'Luar biasa', cukup: 'Berhasil', kurang: 'Tidak seperti yang dibayangkan' }[c.d.h], tmp: m.tmp, orang: orang(s, s.flag[m.npc + 'Purna'] ? 'harun' : m.npc), rayakan: c.d.h !== 'kurang' || c.id === 'disertasi' || c.id === 'orasi', x: T(h[0]), p: [{ label: 'Lanjut', ket: '', kunci: false }] }; }
   const q = c.k === 'sis' ? SIS[c.id](s, c.d || {}) : cari[c.id], L = lelahkah(s);
-  return { k: 'kej', id: c.id, sis: c.k === 'sis', t: isi(s, q.t), tmp: q.tmp, npc: q.npc, rayakan: q.rayakan, lelah: L && !!q.l, x: isi(s, L && q.l ? q.l : q.x), p: q.p.map(o => ({ label: isi(s, o[0]), ket: o[4] && o[4].ket ? isi(s, o[4].ket) : '', kunci: !!(o[4] && o[4].sabar) && s.en < 22 })) };
+  return { k: 'kej', id: c.id, sis: c.k === 'sis', t: T(q.t), tmp: q.tmp, orang: q.npc ? orang(s, q.npc, c.d) : null, rayakan: q.rayakan, lelah: L && !!q.l, x: T(L && q.l ? q.l : q.x), p: q.p.map(o => ({ label: T(o[0]), ket: o[4] && o[4].ket ? T(o[4].ket) : '', kunci: !!(o[4] && o[4].sabar) && s.en < 22 })) };
 }
+// kedekatan dan kenangan
+function dekati(s, id, d, n, judul, label) {
+  const o = orang(s, id, d); if (!o) return 0; const k = o.key, l = dekat(s, k) || (uraiMhs(k) ? 8 : 12), v = jepit(l + n * (s.latar === 'desa' && n > 0 ? 1.2 : 1)); s.dekat[k] = Math.round(v * 10) / 10;
+  if ((l < 45 && v >= 45) || (l < 75 && v >= 75)) { s.rahasiaBaru = 1; s.kabarOrang = `Kedekatan dengan ${o.nama} bertambah. Ada yang baru di Buku Orang.`; if (v >= 75) beri(s, 'sahabat'); }
+  if (judul) { const m = s.kenang[k] = s.kenang[k] || []; m.push([s.sem, judul, label]); if (m.length > 4) m.shift(); } return v - l;
+}
+function buatJanji(s, kunci) { const j = JANJI[kunci]; if (!j || s.janji.length >= 3 || !agendaAda(s).includes(j[1])) return null; const o = j[4] ? orang(s, j[4]) : null, n = { t: isi(s, j[0]), g: j[1], butuh: j[2], ada: 0, batas: s.giliran + j[3], k: o ? o.key : null }; s.janji.push(n); return n; }
 export function pilih(s, i) {
-  const c = s.kini.shift(); let o, L = lelahkah(s);
-  if (c.k === 'chat') { const q = cariChat[c.id].p[i]; o = [q[0], q[1], q[2], q[3], {}]; }
-  else o = (c.k === 'sis' ? SIS[c.id](s, c.d || {}) : cari[c.id]).p[i];
+  const c = s.kini.shift(), T = t => isi(s, t, c.d); let o, L = lelahkah(s);
+  if (c.k === 'momen') {
+    const m = MOMEN[c.id], q = m.ronde[c.d.r].p[i], n = isiMomen(q[3], c.d.g), d = c.d; d.n = Math.max(0, d.n + n); d.g = q[2]; d.r++;
+    if (d.r < 3) s.kini.unshift(c); else { const tot = d.n + (d.bonus || 0); s.kini.unshift({ k: 'momenAkhir', id: c.id, d: { h: tot >= 7 ? 'baik' : tot >= 4 ? 'cukup' : 'kurang' } }); }
+    return { teks: T(q[1]), d: {}, momen: { nilai: n, skor: Math.min(1, d.n / 9), ronde: d.r }, lelah: L };
+  }
+  if (c.k === 'momenAkhir') {
+    const h = MOMEN[c.id].akhir[c.d.h], d = terap(s, h[1]); if (c.d.h === 'baik') beri(s, 'panggung'); dekati(s, MOMEN[c.id].npc, null, c.d.h === 'baik' ? 10 : 6, MOMEN[c.id].t, { baik: 'luar biasa', cukup: 'berhasil', kurang: 'nyaris' }[c.d.h]);
+    if (h[2] === 'tetap') KHUSUS.tetap(s); if (h[2] === 'jabat') KHUSUS.jabat(s, { id: 'dekan' }); if (c.id === 'disertasi') KHUSUS.lulusS3(s); if (c.id === 'beasiswa') { Object.assign(s.s3, { st: 'siapLN' }); s.kini.unshift({ k: 'sis', id: 'berangkat' }); } if (c.id === 'mengajar') s.flag.pernahSeleksi = 1;
+    return { teks: '', d, lelah: L, hasilMomen: c.d.h };
+  }
+  const src = c.k === 'chat' ? chatDari(c) : c.k === 'sis' ? SIS[c.id](s, c.d || {}) : cari[c.id];
+  if (c.k === 'chat') { const q = src.p[i]; o = [q[0], q[1], q[2], q[3], {}]; } else o = src.p[i];
   const x = o[4] || {}; let teks = o[1], ef = o[2], gagal = false;
   if (x.coba && acak(s) > x.coba[0]) { gagal = true; teks = x.coba[1]; ef = x.coba[2]; }
-  if (c.id === 'tetap') s.flag.pernahSeleksi = 1;
+  const siapa = c.k === 'chat' ? src.d : src.npc, judul = c.k === 'chat' ? (c.id === 'wisuda' ? 'Kabar kelulusan' : null) : T(src.t);
   const d = terap(s, ef); catatTag(s, o[3]);
-  if (!gagal && x.set) { s.flag[x.set] = 1; if (x.set === 'fikriLulus') beri(s, 'fikri'); if (x.set === 'kuota') beri(s, 'kuota'); }
+  if (siapa) { const v = ef.r || 0; d.dekat = dekati(s, siapa, c.d, v > 0 ? Math.min(12, 2.5 + v * 1.1) : v < 0 ? v * 1.6 : 1.5, judul, T(o[0])); d.dekatNama = orang(s, siapa, c.d).nama; if (siapa === 'anak' && s.kel.anak2) dekati(s, 'adik', null, v * .4); if (siapa === 'adik') dekati(s, 'anak', null, v * .4); }
+  teks = T(teks || '');
+  if (!gagal && x.set) { s.flag[x.set] = 1; if (x.set === 'fikriLulus') beri(s, 'fikri'); if (x.set === 'kuota') beri(s, 'kuota'); if (x.set === 'ratih') beri(s, 'ratih'); }
+  if (x.luluskan) s.mhs[x.luluskan].lulus = s.sem + 1;
   if (x.antre) s.antre.push({ id: x.antre[0], sem: s.sem + x.antre[1] });
-  if (x.khusus && !gagal) { const t = KHUSUS[x.khusus](s, x, d); if (t) teks = t; }
-  return { teks: isi(s, teks || ''), d, gagal, chat: c.k === 'chat', dari: c.k === 'chat' ? cariChat[c.id].d : null, lelah: L };
+  const janji = gagal ? null : buatJanji(s, c.id + ':' + i);
+  if (x.khusus && !gagal) { const t = KHUSUS[x.khusus](s, x, d); if (t) teks = isi(s, t); }
+  return { teks, d, gagal, janji, chat: c.k === 'chat', lelah: L };
 }
 const KHUSUS = {
   kirim(s, x) { const j = D.JURNAL[x.j], n = s.naskah; s.u -= j.ongkos; s.kirim.push({ judul: n.judul, j: x.j, mutu: mutuNaskah(s), sisa: antara(s, ...j.lama), revisi: n.revisi }); s.laporanNaskah = { kira: n.kira, nyata: Math.max(1, s.giliran - n.mulai) }; s.naskah = null; return `Terkirim ke ${j.nama.toLowerCase()}. Sekarang bagian tersulit: tidak membuka email setiap lima menit.`; },
@@ -135,65 +187,113 @@ const KHUSUS = {
   s3dn(s) { Object.assign(s.s3, { st: 'siap', jalur: 'dn', ikut: false }); },
   s3ln(s) { Object.assign(s.s3, { st: 'siapLN', jalur: 'ln' }); },
   berangkat(s, x) { Object.assign(s.s3, { st: 'siap', jalur: 'ln', ikut: !!x.ikut }); beri(s, 'rantau'); },
-  lulusS3(s) { s.s3.st = 'lulus'; beri(s, 'doktor'); s.karya += 2; s.jab = []; },
+  lulusS3(s) { s.s3.st = 'lulus'; beri(s, 'doktor'); s.karya += 2; s.jab = []; s.janji = []; },
+  momen(s, x) { s.kini.unshift({ k: 'momen', id: x.m, d: { r: 0, g: null, n: 0, bonus: (bantu(s, 'harun') && ['mengajar', 'dekan'].includes(x.m) ? 1 : 0) + (x.m === 'mengajar' && s.flag.pernahSeleksi ? 1 : 0) - (lelahkah(s) ? 1 : 0) } }); },
+  fokus(s, x) { s.fokus = x.f; s.fokusLalu = x.f; },
   jabat(s, x) { s.jab.push({ id: x.id, sisa: D.JABATAN[x.id].lama }); s.pernahJab.push(x.id); beri(s, 'jabat'); },
-  nikah(s) { s.kel.pas = true; beri(s, 'nikah'); }, anak(s) { s.kel.anak = .5; },
+  nikah(s) { s.kel.pas = true; s.dekat.pas = Math.max(60, dekat(s, 'pas')); beri(s, 'nikah'); }, anak(s) { s.kel.anak = .5; s.dekat.anak = 50; }, adik(s) { s.kel.anak2 = .5; s.dekat.adik = 50; beri(s, 'saudara'); },
   jalanBaru(s) { tamat(s, 'jalanBaru'); }, rehat(s) { tamat(s, 'rehat'); },
 };
 export function tamat(s, id) { s.akhir = id; s.fase = 'tamat'; s.kini = []; }
 
 // ---------- memilih kejadian ----------
+const SEM1 = { 0: 'laci1', 2: 'fikri1', 4: 'menang1' };
+const PERINTAH_HARUN = ['kelasTambahan', 'panitia', 'akreditasi', 'lajang1', 'c5'];
+// cocok dengan orangnya: 'ya', 'nanti' (belum waktunya), 'tidak' (sudah lewat)
+function cocokOrang(s, k) {
+  if (k.orang) { const [p, st, maks] = k.orang, m = s.mhs[p]; if (st === 'mhs') { if (m.i > 0) return 'tidak'; if (maks && umurMhs(s, p) > maks) return 'tidak'; } else if (m.i === 0) return 'nanti'; }
+  if (k.umur && umurMhs(s, k.umur[0]) < k.umur[1]) return 'nanti'; if (k.perlu && !k.perlu(s)) return 'nanti';
+  const n = k.npc || k.d; if (n && s.flag[n + 'Purna']) return 'tidak'; if (s.pernahJab.includes('kaprodi') && PERINTAH_HARUN.includes(k.id)) return 'tidak'; return 'ya';
+}
+const layak = (s, k) => !k.antreSaja && !k.jadwal && (k.sem || 0) <= s.sem && cocokOrang(s, k) === 'ya' && (!k.syarat || k.syarat(s));
+const pakai = (s, id) => { s.pernah = s.pernah.filter(x => x !== id); s.pernah.push(id); return { k: 'kej', id }; };
+const berulang = k => !k.p.some(o => o[4] && (o[4].antre || o[4].khusus || o[4].set));
+function pilihBobot(s, l) { const tot = l.reduce((n, k) => n + (k.bobot || 1), 0); let r = acak(s) * tot; for (const k of l) { r -= k.bobot || 1; if (r <= 0) return k; } return l[l.length - 1]; }
+function ambilAntre(s, sem) {
+  for (let i = 0; i < s.antre.length; i++) { const a = s.antre[i]; if (a.sem > sem) continue; const k = cari[a.id], c = cocokOrang(s, k); if (c === 'nanti') continue; s.antre.splice(i, 1); if (c === 'tidak' || (k.syarat && !k.syarat(s))) { i--; continue; } return a.id; } return null;
+}
 function ambilKejadian(s) {
-  const s3 = diS3(s), due = s.antre.findIndex(a => a.sem <= s.sem && !s3);
-  if (due >= 0) { const a = s.antre.splice(due, 1)[0], k = cari[a.id]; if (!k.syarat || k.syarat(s)) { s.pernah.push(a.id); return { k: 'kej', id: a.id }; } }
-  const sumber = s3 ? KEJADIAN_S3 : KEJADIAN;
-  const boleh = l => l.filter(k => !k.antreSaja && !k.jadwal && (k.sem || 0) <= s.sem && (!k.syarat || k.syarat(s)));
-  let l = boleh(sumber).filter(k => !s.pernah.includes(k.id));
-  if (!l.length) { const lama = s.pernah.slice(0, Math.floor(s.pernah.length * .5)); l = boleh(sumber).filter(k => lama.includes(k.id) && !k.p.some(o => o[4] && (o[4].antre || o[4].khusus || o[4].set))); }
-  if (!l.length) return ambilChat(s);
-  const tot = l.reduce((n, k) => n + (k.bobot || 1), 0); let r = acak(s) * tot; for (const k of l) { r -= k.bobot || 1; if (r <= 0) { s.pernah = s.pernah.filter(x => x !== k.id); s.pernah.push(k.id); return { k: 'kej', id: k.id }; } }
-  return ambilChat(s);
+  if (s.sem === 1 && !diS3(s) && SEM1[s.pk] && !s.pernah.includes(SEM1[s.pk])) return pakai(s, SEM1[s.pk]);
+  if (!diS3(s)) { const a = ambilAntre(s, s.sem); if (a) return pakai(s, a); }
+  const sumber = diS3(s) ? KEJADIAN_S3 : KEJADIAN; let l = sumber.filter(k => layak(s, k) && !s.pernah.includes(k.id));
+  if (!l.length) { const lama = s.pernah.slice(0, Math.floor(s.pernah.length * .5)); l = sumber.filter(k => lama.includes(k.id) && berulang(k) && layak(s, k)); }
+  return l.length ? pakai(s, pilihBobot(s, l).id) : ambilChat(s);
+}
+// kejadian yang dijanjikan di layar cermin, dan pasti muncul di pekan pertama semester berikutnya
+function siapkanCuplik(s) {
+  s.cuplik = null; if (s.sem + 1 > D.SEM_AKHIR) return null; const s3 = s.s3.st === 'siap' || diS3(s); let id = null;
+  if (!s3) { const sisa = p => s.mhs[p].lulus > s.sem + 1; const due = s.antre.find(a => a.sem <= s.sem + 1 && CUPLIK[a.id] && cocokOrang(s, cari[a.id]) === 'ya' && (!cari[a.id].syarat || cari[a.id].syarat(s)) && !(cari[a.id].orang && cari[a.id].orang[1] === 'mhs' && !sisa(cari[a.id].orang[0]))); if (due) { id = due.id; s.antre.splice(s.antre.indexOf(due), 1); } }
+  if (!id) { const l = (s3 ? KEJADIAN_S3 : KEJADIAN).filter(k => CUPLIK[k.id] && !s.pernah.includes(k.id) && !k.umur && !k.orang && layak(s, k)); if (l.length) id = pilihBobot(s, l).id; }
+  if (!id) return null; s.cuplik = id; return isi(s, CUPLIK[id]);
 }
 function ambilChat(s) {
-  const s3 = diS3(s), sumber = s3 ? CHAT_S3 : CHAT; let l = sumber.filter(c => (!c.syarat || c.syarat(s)) && !s.pernahChat.includes(c.id) && !(c.d === 'fikri' && s.flag.fikriLulus) && !(c.d === 'pas' && !s.kel.pas));
-  if (!l.length) { const buang = Math.ceil(s.pernahChat.length * .6); s.pernahChat = s.pernahChat.slice(buang); l = sumber.filter(c => (!c.syarat || c.syarat(s)) && !s.pernahChat.includes(c.id) && !(c.d === 'fikri' && s.flag.fikriLulus)); }
-  if (!l.length) return null; const c = ambil(s, l); s.pernahChat.push(c.id); return { k: 'chat', id: c.id };
+  if (!diS3(s) && s.wisuda.length) { const w = s.wisuda.shift(); return { k: 'chat', id: 'wisuda', v: w.v, d: { key: w.key } }; }
+  const sumber = diS3(s) ? CHAT_S3 : CHAT, ok = c => cocokOrang(s, c) === 'ya' && (!c.syarat || c.syarat(s)) && !(c.d === 'pas' && !s.kel.pas); let l = sumber.filter(c => ok(c) && !s.pernahChat.includes(c.id));
+  if (!l.length) { s.pernahChat = s.pernahChat.slice(Math.ceil(s.pernahChat.length * .6)); l = sumber.filter(c => ok(c) && !s.pernahChat.includes(c.id)); }
+  if (!l.length) return null; const c = ambil(s, l); s.pernahChat.push(c.id); const x = { k: 'chat', id: c.id }; if (c.d === '@alumni' || c.id === 'c32') x.d = { key: ambil(s, s.alumni).k }; return x;
 }
 function calonJabatan(s) { return Object.entries(D.JABATAN).filter(([k, j]) => s.lv >= j.lv && s.lv < 5 && s.p >= j.rep && s.karya >= (j.karya || 0) && !s.pernahJab.includes(k) && (!j.pernah || s.pernahJab.includes(j.pernah))).map(x => x[0]); }
 
+// ---------- kabar pekan ----------
+function pilihSituasi(s) {
+  const s3 = diS3(s), sumber = s3 ? SITUASI_S3 : SITUASI, bebas = slotBebas(s); s.sitLalu = (s.sitLalu || []).concat(s.situasi || []).slice(-5);
+  let l = sumber.filter(k => k.pk === undefined && !s.sitLalu.includes(k.id) && (!k.syarat || k.syarat(s))); const h = s3 ? [] : sumber.filter(k => k.pk === s.pk && (k.pasti || acak(s) < .6));
+  if (s.giliran === 0) { s.situasi = ['awalSem']; return; }
+  const n = bebas <= 2 ? 1 : acak(s) < .55 ? 2 : 1; while (h.length < n && l.length) { const k = pilihBobot(s, l); h.push(k); l = l.filter(x => x.g !== k.g && x !== k); }
+  s.situasi = h.slice(0, 2).map(k => k.id);
+}
+function keAgenda(s) { s.fase = 'agenda'; pilihSituasi(s); return s.fase; }
+
 // ---------- menjalani satu pekan ----------
-export function jalani(s, pilihan) {
-  const kabar = [], sblm = { en: s.en, u: s.u, r: s.r, p: s.p }, jml = {}; s.giliran++; s.agendaLalu = pilihan.slice();
-  const m = batin(s) === 'bugar' ? 1.12 : batin(s) === 'biasa' ? 1 : batin(s) === 'lelah' ? .72 : .5;   // tenaga menentukan hasil
-  let naskah0 = s.naskah ? s.naskah.prog : 0;
-  for (const k of pilihan) {
-    jml[k] = (jml[k] || 0) + 1; const u = jml[k] === 1 ? 1 : jml[k] === 2 ? .85 : .6;
+// akibat langsung dari agenda, dipakai juga untuk perkiraan sebelum pemain memutuskan
+function hitungAgenda(s, pilihan) {
+  const sebab = [], jml = {}, m = batin(s) === 'bugar' ? 1.12 : batin(s) === 'biasa' ? 1 : batin(s) === 'lelah' ? .72 : .5, ur = urutan(pilihan), sit = s.situasi.map(cariSituasi).filter(Boolean), lt = s.latar;
+  pilihan.forEach((k, i) => {
+    jml[k] = (jml[k] || 0) + 1; let u = jml[k] === 1 ? 1 : jml[k] === 2 ? .85 : .6; const cocok = jml[k] === 1 && sit.find(q => q.g === k); if (cocok) { u *= 1.8; sebab.push(`${isi(s, cocok.t)}: hasilnya berlipat.`); }
+    for (const q of ur) if (q.i === i) { u *= { segar: 1.35, hangat: 1.5, lapangan: 1.2, terarah: 1.15, pagi: 1.3 }[q.j] || 1; if (q.j === 'pulang') terap(s, { s: 3.5, r: 1.5 }); if (q.j === 'beruntun') terap(s, { e: -8, s: -2 }); }
     switch (k) {
-      case 'ajar': terap(s, { e: -7, p: 1.1 * u * m, s: 1.5 * u }); s.ajar++; s.ajarSem++; break;
-      case 'riset': { if (!s.naskah) mulaiNaskah(s); const l = (11 + s.lv * 1.2 + (s.s3.st === 'lulus' ? 3 : 0) + (s.hibah ? 3 : 0)) * u * m; s.naskah.prog = jepit(s.naskah.prog + l); terap(s, { e: -8.5, u: -.15 }); break; }
-      case 'bimbing': terap(s, { e: -6, r: 2 * u, p: .7 * u * m, s: 1.5 * u }); break;
-      case 'abdi': terap(s, { e: -7, p: 1.5 * u * m, s: 2 * u }); s.abdi++; break;
-      case 'adm': terap(s, { e: -5, a: -21 * u }); break;
-      case 'proyek': terap(s, { e: -9.5, u: (2.3 + s.lv * .9 + (s.flag.mitra ? .5 : 0)) * u }); break;
-      case 'rumah': terap(s, { e: 2.5, r: 6.5 * u, s: 3.5 * u }); break;
-      case 'rehat': terap(s, { e: 16 * u, s: 2.5 * u }); break;
+      case 'ajar': terap(s, { e: -7, p: 1 * u * m * (lt === 'guru' ? 1.35 : 1), s: 1.5 * u }); s.ajar++; s.ajarSem++; break;
+      case 'riset': { if (!s.naskah) mulaiNaskah(s); const l = (10.5 + s.lv * 1.2 + (s.s3.st === 'lulus' ? 3 : 0) + (s.hibah ? 3 : 0)) * u * m * (lt === 'lulusan' ? 1.12 : lt === 'kantor' ? .9 : 1) * (bantu(s, 'dina') ? 1.08 : 1); s.naskah.prog = jepit(s.naskah.prog + l); terap(s, { e: -8.5, u: -.15 }); break; }
+      case 'bimbing': terap(s, { e: -6, r: 2 * u, p: .7 * u * m * (lt === 'aktivis' ? 1.5 : 1), s: 1.5 * u }); break;
+      case 'abdi': terap(s, { e: -7, p: 1.4 * u * m * (lt === 'desa' ? 1.45 : 1), s: 2 * u }); s.abdi++; break;
+      case 'adm': terap(s, { e: -5, a: -21 * u * (lt === 'kantor' ? 1.25 : 1) }); break;
+      case 'proyek': terap(s, { e: -9.5, u: (2.3 + s.lv * .9 + (s.flag.mitra ? .5 : 0)) * u * (bantu(s, 'mitra') ? 1.25 : 1) }); break;
+      case 'rumah': terap(s, { e: 2.5, r: 6.5 * u, s: (3.5 + (s.kel.anak2 ? 1.5 : 0)) * u }); break;
+      case 'rehat': terap(s, { e: 16 * u * (bantu(s, 'jaya') ? 1.12 : 1), s: 2.5 * u }); break;
       case 'bahasa': terap(s, { e: -5.5 }); s.s3.bhs = jepit(s.s3.bhs + 11 * u * m); break;
-      case 'dis': terap(s, { e: -8 }); s.s3.dis = jepit(s.s3.dis + (2.7 + (s.s3.arah > 0 ? 1.3 : 0)) * u * m); break;
-      case 'promotor': terap(s, { e: -4.5 }); s.s3.dis = jepit(s.s3.dis + 1); s.s3.arah = 3; break;
+      case 'dis': terap(s, { e: -8 }); s.s3.dis = jepit(s.s3.dis + (2.6 + (s.s3.arah > 0 ? 1.3 : 0)) * u * m * (bantu(s, 'promotor') ? 1.12 : 1)); break;
+      case 'promotor': terap(s, { e: -4.5 }); s.s3.dis = jepit(s.s3.dis + 1 * u); s.s3.arah = 3; break;
       case 'kerja': terap(s, { e: -8.5, u: 2.6 * u }); break;
       case 'teman': terap(s, { e: 1, s: 7 * u, r: 2 * u }); break;
     }
-  }
-  if (s.s3.arah > 0) s.s3.arah--;
-  // arus pekanan
-  const g = gaji(s), b = biaya(s); s.u += g - b;
-  const K = s.kel, turun = (K.anak ? 4.7 : K.pas ? 4.3 : K.ibu ? 4.4 : 3.8) + (s.jab.length ? .5 : 0) - (diS3(s) && s.s3.ikut ? .8 : 0) + (diS3(s) && s.s3.jalur === 'ln' && !s.s3.ikut && (K.pas || K.ibu) ? 1.6 : 0);
+  });
+  for (const q of ur) sebab.push(q.t + '.');
+  for (const q of sit) if (q.b && !pilihan.includes(q.g)) { terap(s, q.b); sebab.push(`${isi(s, q.t)}: terlewat, ada akibatnya.`); }
+  if (s.s3.arah > 0) s.s3.arah--; return { sebab, sit };
+}
+function arus(s) {
+  const g = gaji(s), b = biaya(s); s.u += g - b; const K = s.kel, turun = (K.anak ? 4.7 : K.pas ? 4.3 : K.ibu ? 4.4 : 3.8) + (K.anak2 ? .6 : 0) + (s.jab.length ? .5 : 0) - (diS3(s) && s.s3.ikut ? .8 : 0) + (diS3(s) && s.s3.jalur === 'ln' && !s.s3.ikut && (K.pas || K.ibu) ? 1.6 : 0);
   s.r = jepit(s.r - turun);
-  if (!diS3(s)) { s.a = jepit(s.a + D.KERJA[s.kerja].adm * .85 + s.jab.reduce((n, j) => n + D.JABATAN[j.id].adm, 0)); s.jab.forEach(j => { terap(s, { e: -3.5, p: D.JABATAN[j.id].p }); }); s.p = jepit(s.p - .35 - Math.max(0, s.p - 60) * .012); }
-  if (s.a > 70) { terap(s, { e: -4, p: -1.2, s: -1.5 }); kabar.push('Tumpukan berkas mulai mengganggu tidur.'); }
-  s.en = jepit(s.en + 5.5 - (s.r < 25 ? 3 : 0)); s.sm = jepit(s.sm + (55 - s.sm) * .06 - (s.r < 25 ? 2 : 0) - (s.en < 20 ? 2.5 : 0));
+  if (!diS3(s)) { s.a = jepit(s.a + D.KERJA[s.kerja].adm * .85 * (bantu(s, 'wening') ? .8 : 1) * (s.latar === 'aktivis' ? 1.15 : 1) + s.jab.reduce((n, j) => n + D.JABATAN[j.id].adm, 0)); s.jab.forEach(j => { terap(s, { e: -3.5, p: D.JABATAN[j.id].p }); }); s.p = jepit(s.p - .35 - Math.max(0, s.p - 60) * .012); }
+  if (s.a > 70) terap(s, { e: -4, p: -1.2, s: -1.5 });
+  s.en = jepit(s.en + 5.5 + (bantu(s, 'ibu') ? 1.5 : 0) - (s.r < 25 ? 3 : 0)); s.sm = jepit(s.sm + (55 - s.sm) * .06 + (bantu(s, 'pas') ? .8 : 0) + (diS3(s) && bantu(s, 'teman') ? 1 : 0) - (s.r < 25 ? 2 : 0) - (s.en < 20 ? 2.5 : 0)); return { g, b };
+}
+// perkiraan arah perubahan bila agenda ini dijalani
+export function taksir(s, pilihan, penuh = true) { const t = JSON.parse(JSON.stringify(s)); if (!penuh) t.situasi = t.situasi.filter(q => pilihan.includes(cariSituasi(q).g)); hitungAgenda(t, pilihan); if (penuh) arus(t); const o = {}; for (const k of ['en', 'u', 'r', 'p']) o[k] = t[k] - s[k]; o.n = (t.naskah ? t.naskah.prog : 0) - (s.naskah ? s.naskah.prog : 0); return o; }
+
+export function jalani(s, pilihan) {
+  const kabar = [], sblm = { en: s.en, u: s.u, r: s.r, p: s.p }; s.giliran++; s.agendaLalu = pilihan.slice(); const naskah0 = s.naskah ? s.naskah.prog : 0;
+  const { sebab, sit } = hitungAgenda(s, pilihan); for (const k of pilihan) s.cs.keg[k] = (s.cs.keg[k] || 0) + 1; s.cs.jawab += sit.filter(q => pilihan.includes(q.g)).length;
+  if (pilihan.includes('rumah')) for (const k of ['pas', 'anak', 'adik', 'ibu']) if (s.dekat[k]) dekati(s, k, null, 1.2); if (pilihan.includes('teman')) dekati(s, 'teman', null, 2); if (pilihan.includes('promotor')) dekati(s, 'promotor', null, 2); if (pilihan.includes('bimbing')) dekati(s, '@fikri', null, 1.5);
+  // janji
+  for (const j of s.janji.slice()) {
+    j.ada += pilihan.filter(k => k === j.g).length;
+    if (j.ada >= j.butuh) { s.janji.splice(s.janji.indexOf(j), 1); s.janjiOk++; s.cs.janji++; terap(s, { r: 3.5, s: 5, p: 1 }); if (j.k) dekati(s, j.k, null, 12); sebab.unshift(`Janji ditepati: ${j.t}.`); if (s.janjiOk >= 10) beri(s, 'janji10'); }
+    else if (s.giliran >= j.batas) { s.janji.splice(s.janji.indexOf(j), 1); s.janjiPutus++; terap(s, { r: -5, s: -3, p: -1 }); if (j.k) dekati(s, j.k, null, -13); sebab.unshift(`Janji terlewat: ${j.t}. Mereka mengingatnya.`); }
+  }
+  const { g, b } = arus(s); if (s.a > 70) kabar.push('Tumpukan berkas mulai mengganggu tidur.');
   s.minEn = Math.min(s.minEn, s.en); if (lelahkah(s)) s.lelah++;
-  if (K.anak) K.anak += diS3(s) ? .125 : 1 / 12;
+  const w = diS3(s) ? .125 : 1 / 12; if (s.kel.anak) s.kel.anak += w; if (s.kel.anak2) s.kel.anak2 += w;
   if (s.naskah && s.naskah.prog > naskah0) kabar.push(`Naskah: ${Math.round(s.naskah.prog)} persen.`);
   // ---- kartu pekan ini ----
   const q = [];
@@ -201,15 +301,16 @@ export function jalani(s, pilihan) {
   const siap = s.kirim.find(n => n.sisa <= 0);
   if (siap) {
     s.kirim.splice(s.kirim.indexOf(siap), 1); const pr = peluang(s, siap.j, siap.mutu), r = acak(s);
-    if (r < pr * (siap.revisi ? 1.12 : .62)) { const j = D.JURNAL[siap.j]; s.karya += j.karya; if (siap.j === 'tinggi') { s.top++; beri(s, 'inter'); } s.terbit.push({ judul: siap.judul, j: siap.j, sem: s.sem }); terap(s, { p: j.rep, s: 4 }); beri(s, 'terbit1'); if (s.tolakan >= 3) beri(s, 'tolak3'); q.push({ k: 'sis', id: 'terbit', d: { judul: siap.judul, j: siap.j } }); }
-    else { s.revisiData = { judul: siap.judul, revisi: siap.revisi, tambah: Math.min(30, siap.revisi * 12) }; if (!siap.revisi && r < pr + .18) q.push({ k: 'sis', id: 'revisi', d: { judul: siap.judul } }); else { s.tolakan++; q.push({ k: 'sis', id: 'ditolak', d: { judul: siap.judul } }); } }
+    if (r < pr * (siap.revisi ? 1.12 : .62)) { const j = D.JURNAL[siap.j]; s.karya += j.karya; s.cs.terbit++; if (siap.j === 'tinggi') { s.top++; beri(s, 'inter'); } s.terbit.push({ judul: siap.judul, j: siap.j, sem: s.sem }); terap(s, { p: j.rep, s: 4 }); beri(s, 'terbit1'); if (s.tolakan >= 3) beri(s, 'tolak3'); q.push({ k: 'sis', id: 'terbit', d: { judul: siap.judul, j: siap.j } }); }
+    else { s.revisiData = { judul: siap.judul, revisi: siap.revisi, tambah: Math.min(30, siap.revisi * 12) }; if (!siap.revisi && r < pr + .18) q.push({ k: 'sis', id: 'revisi', d: { judul: siap.judul } }); else { s.tolakan++; if (s.latar === 'lulusan') terap(s, { s: -5 }); q.push({ k: 'sis', id: 'ditolak', d: { judul: siap.judul } }); } }
   }
   if (s.naskah && s.naskah.prog >= 100 && !q.some(x => x.id === 'revisi' || x.id === 'ditolak')) q.push({ k: 'sis', id: 'naskahSiap' });
-  if (s.en <= 3) { s.sakit++; q.unshift({ k: 'sis', id: 'sakit' }); }
+  if (s.en <= 3) { s.sakit++; if (bantu(s, 'raka')) { terap(s, { p: 3 }); kabar.push('Raka menggantikan kelas Anda.'); } q.unshift({ k: 'sis', id: 'sakit' }); }
   if (s.u < -1) q.push({ k: 'sis', id: 'dompet' });
+  const cuplik = s.cuplik ? pakai(s, s.cuplik) : null; s.cuplik = null; if (cuplik) q.push(cuplik);
   if (diS3(s)) {
-    if (s.s3.dis >= 100 && s.s3.sem >= 4) q.push({ k: 'sis', id: 'sidangS3' });
-    else { const c = s.pk % 2 === 0 ? ambilKejadian(s) : ambilChat(s); if (c && q.length < 2) q.push(c); }
+    if (s.s3.dis >= 100 && s.s3.sem >= 4) q.push(momenBaru(s, 'disertasi'));
+    else if (!cuplik) { const c = s.pk % 2 === 0 ? ambilKejadian(s) : ambilChat(s); if (c && q.length < 2) q.push(c); }
   } else {
     if (s.pk === 1) {
       if (s.hibahAju && s.hibahAju.sem <= s.sem) { const h = s.hibahAju; s.hibahAju = null; const ok = acak(s) < (h.besar ? .2 : .45) + s.p / 260 + s.karya * .008 + (s.flag.hibahBelajar ? .15 : 0); if (ok) { s.hibah = 'jalan'; s.hibahSisa = 2; beri(s, 'hibah'); } q.push({ k: 'sis', id: 'hibahHasil', d: { ok, besar: h.besar } }); }
@@ -218,25 +319,29 @@ export function jalani(s, pilihan) {
       else if (s.sem % 2 === 1 && s.sem > 1 && !s.hibah && s.tetap) q.push({ k: 'sis', id: 'hibahBuka' });
       else if (s.jab.length < 2 && s.s3.st !== 'siap' && s.s3.st !== 'siapLN') { const l = calonJabatan(s); if (l.length) q.push({ k: 'sis', id: 'jabatan', d: { id: ambil(s, l) } }); }
     }
+    if (s.pk === 3 && !s.flag.presentasi && s.terbit.some(t => t.j !== 'buku') && !q.length) { s.flag.presentasi = 1; q.push(momenBaru(s, 'presentasi')); }
     if (s.pk === 4 && s.s3.st === 'siapLN') { const skor = Math.round((5 + s.s3.bhs / 48 + acak(s) * .7) * 2) / 2; s.s3.coba++; q.push({ k: 'sis', id: 'tesBahasa', d: { ok: skor >= 6.5, skor } }); }
-    const slotCerita = s.pk % 2 === 0; if (q.length < 2) { const c = slotCerita ? ambilKejadian(s) : (q.length ? null : ambilChat(s)); if (c) q.push(c); }
+    if (!cuplik && (q.length < 2 || (s.sem === 1 && SEM1[s.pk]))) { const c = s.pk % 2 === 0 ? ambilKejadian(s) : (q.length ? null : ambilChat(s)); if (c) q.push(c); }
   }
-  s.kini = q; s.kabar = kabar; s.fase = 'kartu';
-  return { kabar, d: { en: s.en - sblm.en, u: s.u - sblm.u, r: s.r - sblm.r, p: s.p - sblm.p }, gaji: g, biaya: b };
+  if (s.kabarOrang) { kabar.push(s.kabarOrang); s.kabarOrang = null; }
+  s.situasi = []; s.kini = q; s.kabar = [...sebab.slice(0, 4), ...kabar]; s.fase = 'kartu';
+  return { kabar: s.kabar, d: { en: s.en - sblm.en, u: s.u - sblm.u, r: s.r - sblm.r, p: s.p - sblm.p }, gaji: g, biaya: b };
 }
+const momenBaru = (s, id) => ({ k: 'momen', id, d: { r: 0, g: null, n: 0, bonus: lelahkah(s) ? -1 : 0 } });
 // dipanggil sesudah semua kartu pekan ini habis
 export function lanjut(s) {
   if (s.fase === 'tamat') return s.fase; if (s.kini.length) { s.fase = 'kartu'; return s.fase; }
-  if (s.giliran === 0) { s.fase = 'agenda'; return s.fase; }
+  if (s.flag.orasi === 1) { s.flag.orasi = 2; s.fase = 'puncak'; return s.fase; }
+  if (s.giliran === 0) return keAgenda(s);
   if (s.s3.st === 'lulus' && s.s3.baruPulang === undefined) { s.s3.baruPulang = true; return akhirSemester(s); }
   s.pk++; if (s.pk >= pekanDaftar(s).length) return akhirSemester(s);
-  s.fase = 'agenda'; return s.fase;
+  return keAgenda(s);
 }
 function akhirSemester(s) {
   const s3 = diS3(s); if (!s3) { if (s.ajarSem < 2) { terap(s, { p: -2.5 }); } else if (s.ajarSem >= 5) terap(s, { p: 1.5 }); }
-  if (s.minEn >= 40) beri(s, 'waras');
-  const urut = Object.entries(s.tagSem).sort((a, b) => b[1] - a[1]);
-  s.laporan = { sem: s.sem, s3, tag: urut, awal: s.sem0, akhir: potret(s), lelah: s.lelah, minEn: s.minEn, naskah: s.laporanNaskah || null, ajar: s.ajarSem, kata: kataCermin(s, urut), terbit: s.terbit.filter(t => t.sem === s.sem).length };
+  if (s.minEn >= 40) beri(s, 'waras'); let fokus = null; if (s.fokus && FOKUS[s.fokus]) { const ok = !!FOKUS[s.fokus].cek(s); fokus = { t: FOKUS[s.fokus].t, ok }; if (ok) { s.fokusOk++; terap(s, { e: 9, s: 9, p: 2.5, r: 2 }); if (s.fokusOk >= 5) beri(s, 'fokus5'); } } s.fokus = null;
+  const urut = Object.entries(s.tagSem).sort((a, b) => b[1] - a[1]), cuplik = siapkanCuplik(s);
+  s.laporan = { sem: s.sem, s3, tag: urut, awal: s.sem0, akhir: potret(s), lelah: s.lelah, minEn: s.minEn, naskah: s.laporanNaskah || null, ajar: s.ajarSem, kata: kataCermin(s, urut), terbit: s.cs.terbit, fokus, cuplik };
   s.riwayat.push({ sem: s.sem, lv: s.lv, en: Math.round(s.en), r: Math.round(s.r), p: Math.round(s.p) });
   s.fase = 'cermin'; return s.fase;
 }
@@ -260,19 +365,23 @@ export function sesudahCermin(s) {
   return semesterBaru(s);
 }
 export function semesterBaru(s) {
-  if (s.lv === 4 && !s.tamatGB) { s.tamatGB = true; s.fase = 'puncak'; return s.fase; }
-  s.sem++; s.pk = 0; s.tagSem = {}; s.lelah = 0; s.minEn = 100; s.ajarSem = 0; s.laporanNaskah = null; s.kini = [];
+  if (s.lv === 4 && !s.tamatGB) { s.tamatGB = true; s.flag.orasi = 1; s.kini = [momenBaru(s, 'orasi')]; s.fase = 'kartu'; beri(s, 'bingkai'); return s.fase; }
+  s.sem++; s.pk = 0; s.tagSem = {}; s.lelah = 0; s.minEn = 100; s.ajarSem = 0; s.laporanNaskah = null; s.kini = []; s.cs = csBaru(); s.situasi = [];
   if (s.sem > D.SEM_AKHIR) { tamat(s, akhirKarier(s)); return s.fase; }
   s.en = jepit(s.en + 13); s.sm = jepit(s.sm + 3); s.a = jepit(s.a - 10);            // jeda antarsemester
   if (s.hibah && --s.hibahSisa <= 0) s.hibah = null;
   if (diS3(s)) s.s3.sem++;
-  if (s.s3.st === 'siap') { s.s3.st = 'jalan'; s.s3.sem = 1; s.jab = []; s.a = 0; }
+  if (s.s3.st === 'siap') { s.s3.st = 'jalan'; s.s3.sem = 1; s.jab = []; s.a = 0; s.janji = []; s.dekat.teman = s.dekat.teman || 15; s.dekat.promotor = s.dekat.promotor || 15; }
+  // angkatan: yang waktunya habis lulus menjadi alumni, lalu peran diisi mahasiswa baru
+  for (const p of PERAN) { const m = s.mhs[p]; if (s.sem >= m.lulus || s.sem - m.masuk >= UMUR_MAKS) { const key = kunciMhs(p, m.i); s.alumni.push({ k: key, sem: s.sem - 1, kerja: antara(s, 0, KERJA_ALUMNI.length - 1) }); if (!diS3(s) && !(p === 'fikri' && m.i === 0)) s.wisuda.push({ key, v: antara(s, 0, WISUDA.length - 1) }); s.mhs[p] = isiPeran(s, m.i + 1, s.sem - antara(s, 0, 2)); } }
+  if (diS3(s)) s.wisuda = [];
   const q = []; for (const j of s.jab.slice()) { if (--j.sisa <= 0) { s.jab.splice(s.jab.indexOf(j), 1); q.push({ k: 'sis', id: 'jabSelesai', d: { id: j.id } }); } }
-  s.sem0 = potret(s); s.kini = q; s.fase = q.length ? 'kartu' : 'agenda'; if (q.length) s.pk = -1; return s.fase;
+  if (!diS3(s)) { const l = Object.keys(FOKUS).filter(f => f !== s.fokusLalu && !(f === 'rapi' && s.a > 80)), o = []; while (o.length < 3) o.push(l.splice(Math.floor(acak(s) * l.length), 1)[0]); q.push({ k: 'sis', id: 'fokus', d: { l: o } }); }
+  s.sem0 = potret(s); s.kini = q; if (q.length) { s.pk = -1; s.fase = 'kartu'; return s.fase; } return keAgenda(s);
 }
 export function akhirKarier(s) {
   if (s.lv < 4) return s.ajar + (s.tag.ajar || 0) * 3 + (s.tag.tolong || 0) * 2 > 130 && s.r > 40 ? 'favorit' : 'lektor';
   if (s.r < 32) return 'kursi'; const tot = Object.values(s.tag).reduce((a, b) => a + b, 0) || 1; if (((s.tag.tolong || 0) + (s.tag.ajar || 0)) / tot >= .3 && s.r >= 40) return 'dirindukan'; if (s.pernahJab.length >= 3) return 'pemimpin';
   if (s.top >= 5 || s.karya >= 46) return 'peneliti'; return 'seimbang';
 }
-export { cari, cariChat, TOKOH };
+export { cari, cariChat, TOKOH, KEJADIAN, KEJADIAN_S3, CHAT, FOKUS, cariSituasi, urutan, MOMEN };

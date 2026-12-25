@@ -2,7 +2,7 @@
 //  ORANG KAMPUS — SETELAN & ANGKA
 //  Semua angka keseimbangan dan tautan ada di sini.
 // ============================================================
-export const VERSION = '1.0.1';
+export const VERSION = '1.1.0';
 export const CONFIG = {
   gaId: 'G-2PKSNW6HZV',                                   // isi dengan ID Google Analytics 4 (G-XXXXXXX)
   alamat: 'https://kampus.littlefindsbylia.my.id/',
@@ -20,9 +20,9 @@ export const SEM_AKHIR = 44;
 export const JENJANG = [
   { nama: 'Tenaga Pengajar', pendek: 'Tenaga Pengajar', gaji: 1 },
   { nama: 'Asisten Ahli', pendek: 'Asisten Ahli', gaji: 1.2, sem: 2, karya: 2, rep: 33 },
-  { nama: 'Lektor', pendek: 'Lektor', gaji: 1.55, sem: 4, karya: 9, rep: 44 },
-  { nama: 'Lektor Kepala', pendek: 'Lektor Kepala', gaji: 2.1, sem: 5, karya: 20, rep: 55 },
-  { nama: 'Guru Besar', pendek: 'Guru Besar', gaji: 3.4, sem: 6, karya: 36, rep: 66, s3: 1, top: 1 },
+  { nama: 'Lektor', pendek: 'Lektor', gaji: 1.55, sem: 4, karya: 10, rep: 44 },
+  { nama: 'Lektor Kepala', pendek: 'Lektor Kepala', gaji: 2.1, sem: 5, karya: 22, rep: 56 },
+  { nama: 'Guru Besar', pendek: 'Guru Besar', gaji: 3.4, sem: 6, karya: 41, rep: 68, s3: 1, top: 1 },
 ];
 export const KERJA = {
   negeri:  { nama: 'Kampus negeri', gaji: 4.6, adm: 11, ket: 'Penghasilan stabil. Banyak kepanitiaan, senioritas terasa.', tanda: 'Disarankan' },
@@ -33,6 +33,7 @@ export const KELUARGA = {
   lajang: { nama: 'Lajang', ket: 'Waktu longgar, tapi gampang dititipi tugas.', biaya: 2.9, turun: 3.0 },
   pasangan: { nama: 'Menikah', ket: 'Ada teman berbagi, dan dua karier yang harus diatur.', biaya: 3.3, turun: 3.5 },
   anak: { nama: 'Menikah, satu anak', ket: 'Semangat terbesar. Waktu dan uang ketat.', biaya: 4.2, turun: 4.0 },
+  anak2: { nama: 'Menikah, dua anak', ket: 'Rumah paling ramai. Semangat berlipat, waktu dan uang paling ketat.', biaya: 5, turun: 5.3 },
   ibu: { nama: 'Merawat orang tua', ket: 'Hangat dan penuh nasihat. Sulit pergi jauh.', biaya: 3.6, turun: 3.6 },
 };
 export const JURNAL = {
@@ -88,5 +89,6 @@ export const LENCANA = {
   inter: ['Menembus Batas', 'Terbit di jurnal internasional'], aa: ['Asisten Ahli', 'Naik jenjang pertama'], lektor: ['Lektor', 'Naik ke Lektor'], lk: ['Lektor Kepala', 'Naik ke Lektor Kepala'], gb: ['Guru Besar', 'Sampai di puncak'],
   doktor: ['Doktor', 'Menyelesaikan S3'], rantau: ['Perantau', 'Kuliah S3 di luar negeri'], fikri: ['Tiga Bulan Menunggu', 'Mendampingi Fikri sampai lulus'], kuota: ['Teman Kuota', 'Memberi nama kucing kampus'],
   hibah: ['Dana Turun', 'Memenangkan hibah'], jabat: ['Kursi Baru', 'Memegang jabatan pertama'], tetap: ['Akhirnya Tetap', 'Dari kontrak menjadi dosen tetap'], nikah: ['Halaman Pertama', 'Menikah'],
-  waras: ['Tetap Waras', 'Satu semester penuh tanpa kelelahan'], kasus7: ['Tujuh Kasus', 'Menyelesaikan tujuh Kasus Hari Ini'],
+  waras: ['Tetap Waras', 'Satu semester penuh tanpa kelelahan'], sahabat: ['Rahasia Dibagi', 'Menjadi sangat dekat dengan seseorang'], janji10: ['Orang yang Menepati', 'Sepuluh janji ditepati'], fokus5: ['Mata Tertuju', 'Lima fokus semester tercapai'], panggung: ['Seisi Ruangan Diam', 'Momen Besar yang luar biasa'], ratih: ['Untuk yang Betah', 'Membuka laci terkunci'], saudara: ['Tambah Satu Kursi', 'Anak kedua lahir'], bingkai: ['Bingkai Terisi', 'Foto Anda di dinding depan'],
+  kasus7: ['Tujuh Kasus', 'Menyelesaikan tujuh Kasus Hari Ini'],
 };

@@ -16,7 +16,8 @@ export const TOKOH = {
   tegar:  { nama: 'Tegar', ket: 'mahasiswa', w: { jk: 'l', rambut: 'cepak', kulit: 2, baju: '#ffc62e', kaca: 0, muda: 1 } },
   mira:   { nama: 'Mira', ket: 'mahasiswa', w: { jk: 'p', rambut: 'panjang', kulit: 1, baju: '#e85d8a', kaca: 0, muda: 1 } },
   pas:    { nama: '{pas}', ket: 'pasangan', w: 'pas' },
-  anak:   { nama: '{anak}', ket: 'anak', w: { jk: 'l', rambut: 'poni', kulit: 1, baju: '#1fb8a6', kaca: 0, muda: 1, anak: 1 } },
+  anak:   { nama: '{anak}', ket: 'anak', w: { jk: 'l', rambut: 'poni', kulit: 1, baju: '#1fb8a6', muda: 1, anak: 1 } },
+  adik:   { nama: '{adik}', ket: 'anak kedua', w: { jk: 'p', rambut: 'kepang', kulit: 0, baju: '#ffc62e', muda: 1, anak: 1 } },
   ibu:    { nama: 'Ibu', ket: 'orang tua', w: { jk: 'p', rambut: 'jilbab', kain: '#c98bb8', kulit: 1, baju: '#fbe6f1', kaca: 1, uban: 1 } },
   promotor: { nama: 'Prof. Hedda', ket: 'promotor', w: { jk: 'p', rambut: 'pendek', kulit: 0, baju: '#33425e', kaca: 1, uban: 1 } },
   teman:  { nama: 'Ines', ket: 'teman seperjuangan S3', w: { jk: 'p', rambut: 'keriting', kulit: 2, baju: '#ffc62e', kaca: 0 } },
@@ -42,7 +43,7 @@ export const KEJADIAN = [
   ['Minta mereka menulis satu hal yang membingungkan', 'Empat puluh kertas terkumpul. Tiga puluh menulis hal yang sama. Sekarang Anda tahu harus mulai dari mana.', { e: -5, p: 3, s: 4 }, 'ajar'],
   ['Lanjut, materinya masih banyak', 'Silabus selesai tepat waktu. Isi kepala mereka mungkin belum.', { e: -1, p: -1 }, 'tunda'],
   ['Ceritakan kegagalan Anda waktu kuliah', 'Mereka tertawa. Lalu satu tangan terangkat, lalu tiga.', { e: -3, r: 4, s: 3 }, 'jujur'] ] },
-{ id: 'nilaiMepet', t: 'Kurang 0,4', tmp: 'ruang', npc: 'tegar', x: 'Nilai Tegar kurang 0,4 dari batas lulus. Ia bekerja malam di minimarket dan tidak pernah bolos. “Saya tidak minta dinaikkan, {Pak}. Cuma mau tahu salahnya di mana.”', p: [
+{ id: 'nilaiMepet', t: 'Kurang 0,4', tmp: 'ruang', npc: '@tegar', x: 'Nilai {tegar} kurang 0,4 dari batas lulus. Ia bekerja malam di minimarket dan tidak pernah bolos. “Saya tidak minta dinaikkan, {Pak}. Cuma mau tahu salahnya di mana.”', p: [
   ['Beri tugas perbaikan untuk semua yang mepet', 'Sebelas mahasiswa ikut. Koreksian Anda bertambah, tapi tidak ada yang bisa bilang pilih kasih.', { e: -7, p: 4, r: 3, a: 6 }, 'tolong', { sabar: 1 }],
   ['Bedah lembar jawabannya bersama', 'Nilainya tetap. Semester depan ia mengulang dan mendapat A. Lembar lama itu masih ia simpan.', { e: -4, p: 2, r: 3, s: 3 }, 'ajar'],
   ['Nilai adalah nilai', 'Ia mengangguk dan berterima kasih. Punggungnya terlihat capek waktu keluar.', { e: 0, p: 1, r: -3 }, 'tolak'] ] },
@@ -50,9 +51,9 @@ export const KEJADIAN = [
   ['Panggil berdua, dengarkan dulu', 'Ternyata satu orang meminjamkan contoh, satunya panik semalam sebelum tenggat. Keduanya menulis ulang. Kali ini terasa milik mereka.', { e: -5, p: 2, r: 3, s: 2 }, 'jujur', { sabar: 1 }],
   ['Nol untuk keduanya, sesuai kesepakatan kelas', 'Aturannya jelas sejak awal, dan tidak ada yang protes. Kelas jadi lebih hati-hati, juga lebih kaku.', { e: -1, p: 2, r: -3 }, 'jujur'],
   ['Ubah bentuk tugas semester depan', 'Nilai kali ini tetap dipotong. Tugas barunya berupa cerita dari pengalaman sendiri, dan tidak bisa disalin.', { e: -4, p: 3, a: 4 }, 'ajar'] ] },
-{ id: 'kelasPagi', t: 'Jam tujuh nol nol', tmp: 'kelas', npc: 'mira', x: 'Kelas jam tujuh pagi. Dari 45 mahasiswa, baru sembilan yang datang. Mira duduk paling depan, masih membawa helm.', p: [
+{ id: 'kelasPagi', t: 'Jam tujuh nol nol', tmp: 'kelas', npc: '@mira', x: 'Kelas jam tujuh pagi. Dari 45 mahasiswa, baru sembilan yang datang. {mira} duduk paling depan, masih membawa helm.', p: [
   ['Mulai tepat waktu untuk yang hadir', 'Sembilan orang itu mendapat kelas terbaik minggu ini. Pekan depan yang datang tepat waktu ada tiga puluh.', { e: -3, p: 3, s: 2 }, 'ajar'],
-  ['Tunggu lima belas menit', 'Kelas penuh jam 07.20. Mira melihat jam, tidak berkata apa-apa.', { e: 0, p: -1 }, 'tunda'],
+  ['Tunggu lima belas menit', 'Kelas penuh jam 07.20. {mira} melihat jam, tidak berkata apa-apa.', { e: 0, p: -1 }, 'tunda'],
   ['Tanya kenapa pada sulit datang', 'Angkot pertama baru lewat jam 06.50. Anda usulkan geser setengah jam, dan disetujui.', { e: -3, r: 4, p: 2, a: 3 }, 'tolong'] ] },
 { id: 'evaluasi', t: 'Kolom komentar', tmp: 'ruang', x: 'Hasil evaluasi mengajar keluar. Empat puluh komentar baik. Satu berbunyi: “Dosennya membosankan.” Tebak mana yang terus teringat.', p: [
   ['Baca ulang yang empat puluh', 'Butuh usaha untuk percaya pada kabar baik. Salah satunya menulis: “Pertama kali saya suka mata kuliah ini.”', { e: 3, s: 7 }, 'diri'],
@@ -62,11 +63,11 @@ export const KEJADIAN = [
   ['Ambil dua-duanya', 'Suara Anda habis di hari Kamis. Rekan Anda mengirim foto bayinya dengan tulisan terima kasih.', { e: -12, u: 1.5, r: 5, p: 3 }, 'tolong', { sabar: 1 }],
   ['Ambil satu, usulkan yang lain dibagi', 'Raka mengambil sisanya. Ternyata berbagi beban cuma perlu ada yang bicara duluan.', { e: -6, u: .8, r: 3, p: 2 }, 'diri'],
   ['Semester ini tidak sanggup', 'Pak Harun menghela napas, lalu mengangguk. Gorengannya tetap boleh diambil.', { e: 1, r: -3, p: -1 }, 'tolak'] ] },
-{ id: 'mhsTertidur', t: 'Tidur di baris kedua', tmp: 'kelas', npc: 'tegar', syarat: tak('tegarBantu'), x: 'Tegar tertidur di baris kedua. Dengkurnya halus, tapi seisi kelas sudah mendengar dan menunggu reaksi Anda.', l: 'Tegar tertidur. Anda iri. Sebenarnya Anda juga ingin tidur di meja ini, sekarang, dan kelas menunggu reaksi Anda.', p: [
+{ id: 'mhsTertidur', orang: ['tegar', 'mhs', 9], t: 'Tidur di baris kedua', tmp: 'kelas', npc: 'tegar', syarat: tak('tegarBantu'), x: 'Tegar tertidur di baris kedua. Dengkurnya halus, tapi seisi kelas sudah mendengar dan menunggu reaksi Anda.', l: 'Tegar tertidur. Anda iri. Sebenarnya Anda juga ingin tidur di meja ini, sekarang, dan kelas menunggu reaksi Anda.', p: [
   ['Biarkan, ajak bicara sesudah kelas', 'Ia jaga malam empat kali seminggu untuk uang kuliah adiknya. Anda mengenalkannya pada pekerjaan paruh waktu di perpustakaan.', { e: -4, r: 5, s: 4 }, 'tolong', { sabar: 1, set: 'tegarBantu', antre: ['tegarBalik', 6] }],
   ['Bangunkan dengan bercanda', 'Kelas tertawa, Tegar ikut tertawa. Matanya masih merah.', { e: -1, r: 1 }, 'ajar'],
   ['Persilakan pulang dan istirahat', 'Ia malu, tapi menurut. Besoknya ia datang sepuluh menit lebih awal.', { e: 0, p: 1 }, 'tolak'] ] },
-{ id: 'tegarBalik', t: 'Seragam baru', tmp: 'koridor', npc: 'tegar', antreSaja: 1, x: 'Seorang pria berkemeja rapi memanggil Anda di koridor. Tegar. Sekarang ia kepala perpustakaan daerah. “Dulu {Pak} {nama} tidak membangunkan saya. Itu pertama kalinya saya merasa dimengerti.”', p: [
+{ id: 'tegarBalik', orang: ['tegar', 'alumni'], t: 'Seragam baru', tmp: 'koridor', npc: 'tegar', antreSaja: 1, x: 'Seorang pria berkemeja rapi memanggil Anda di koridor. Tegar. Sekarang ia bekerja di perpustakaan daerah. “Dulu {Pak} {nama} tidak membangunkan saya. Itu pertama kalinya saya merasa dimengerti.”', p: [
   ['Ajak ia bicara di kelas Anda', 'Ruangan penuh. Mahasiswa yang tertidur di baris kedua hari itu mendadak duduk tegak.', { e: -2, p: 5, r: 5, s: 9 }, 'ajar'],
   ['Traktir kopi, dengarkan ceritanya', 'Dua jam lewat begitu saja. Anda pulang sambil lupa kenapa tadi pagi merasa lelah.', { e: 6, r: 6, s: 10 }, 'diri'] ] },
 { id: 'moduls', t: 'Bahan ajar lama', tmp: 'malam', x: 'Slide Anda masih memakai contoh dari sepuluh tahun lalu. Ada gambar telepon berkabel di dalamnya, dan Anda sadar tidak ada mahasiswa yang tertawa karena memang tidak tahu.', p: [
@@ -74,36 +75,36 @@ export const KEJADIAN = [
   ['Perbaiki satu pertemuan setiap pekan', 'Tidak terasa berat. Di akhir semester semuanya sudah baru.', { e: -4, p: 3, s: 2 }, 'diri'],
   ['Minta mahasiswa membawa contoh terbaru', 'Contoh mereka lebih segar, dan separuhnya Anda belum pernah dengar.', { e: -2, p: 2, r: 3 }, 'ajar'] ] },
 // ---------- Fikri: benang utama yang kelak dilanjutkan di mode mahasiswa ----------
-{ id: 'fikri1', t: 'Bimbingan pertama', tmp: 'ruang', npc: 'fikri', bobot: 4, sem: 1, x: 'Fikri datang membawa tiga ide skripsi, semuanya terlalu besar. “Yang ini saya paling suka, {Pak}. Tapi kata teman-teman, cari yang gampang saja biar cepat lulus.”', p: [
+{ id: 'fikri1', orang: ['fikri', 'mhs'], t: 'Bimbingan pertama', tmp: 'ruang', npc: 'fikri', jadwal: 1, x: 'Fikri datang membawa tiga ide skripsi, semuanya terlalu besar. “Yang ini saya paling suka, {Pak}. Tapi kata teman-teman, cari yang gampang saja biar cepat lulus.”', p: [
   ['Bantu mengecilkan ide yang ia suka', 'Satu jam mencoret-coret. Idenya mengecil, matanya membesar.', { e: -6, r: 4, s: 4 }, 'tolong', { sabar: 1, set: 'fikriSuka', antre: ['fikri2', 1] }],
   ['Sarankan yang gampang dulu', 'Ia mengangguk cepat, terlalu cepat. Judulnya disetujui hari itu juga.', { e: -2, p: 1 }, 'ajar', { set: 'fikriGampang', antre: ['fikri2', 1] }],
   ['Suruh membaca lima artikel lalu kembali', 'Ia kembali dua pekan kemudian dengan delapan artikel dan satu pertanyaan bagus.', { e: -3, p: 2, r: 1 }, 'ajar', { antre: ['fikri2', 1] }] ] },
-{ id: 'fikri2', t: 'Fikri menghilang', tmp: 'malam', npc: 'fikri', antreSaja: 1, x: 'Sudah tiga bulan Fikri tidak muncul. Chat terakhirnya: “Siap {Pak}, segera saya revisi.” Tenggat masa studinya makin dekat.', l: 'Fikri hilang tiga bulan. Anda sudah susah payah meluangkan waktu, dan ia bahkan tidak berkabar. Tenggat masa studinya makin dekat.', p: [
+{ id: 'fikri2', orang: ['fikri', 'mhs'], t: 'Fikri menghilang', tmp: 'malam', npc: 'fikri', antreSaja: 1, x: 'Sudah tiga bulan Fikri tidak muncul. Chat terakhirnya: “Siap {Pak}, segera saya revisi.” Tenggat masa studinya makin dekat.', l: 'Fikri hilang tiga bulan. Anda sudah susah payah meluangkan waktu, dan ia bahkan tidak berkabar. Tenggat masa studinya makin dekat.', p: [
   ['Chat lebih dulu: “Kabarmu bagaimana?”', 'Centang biru, lama sekali. Lalu: “Maaf {Pak}, saya malu. Belum ada kemajuan.” Percakapan itu berlangsung sampai larut.', { e: -5, r: 5, s: 2 }, 'tolong', { sabar: 1, set: 'fikriJaga', antre: ['fikri3', 1] }],
   ['Titip pesan lewat temannya', '“Oh, Fikri pulang kampung, {Pak}. Ada urusan keluarga.” Hanya itu yang temannya tahu.', { e: -2, r: 1 }, 'tolong', { antre: ['fikri3', 1] }],
   ['Tunggu, ia sudah dewasa', 'Anda benar. Tapi nama itu tetap muncul setiap kali Anda membuka daftar bimbingan.', { e: 0, r: -3, s: -3 }, 'tolak', { set: 'fikriLepas', antre: ['fikri3', 2] }] ] },
-{ id: 'fikri3', t: 'Ketukan di pintu', tmp: 'ruang', npc: 'fikri', antreSaja: 1, x: 'Fikri berdiri di pintu dengan map lusuh. Lebih kurus. “Saya mau lanjut, {Pak}. Masih boleh?” Sisa waktunya satu semester.', p: [
+{ id: 'fikri3', orang: ['fikri', 'mhs'], t: 'Ketukan di pintu', tmp: 'ruang', npc: 'fikri', antreSaja: 1, x: 'Fikri berdiri di pintu dengan map lusuh. Lebih kurus. “Saya mau lanjut, {Pak}. Masih boleh?” Sisa waktunya satu semester.', p: [
   ['Susun jadwal mingguan bersama', 'Empat belas pekan, satu pertemuan setiap Rabu. Ia tidak pernah terlambat satu kali pun.', { e: -9, r: 6, p: 2, s: 4 }, 'tolong', { sabar: 1, antre: ['fikriLulus', 1] }],
   ['Terima, tapi ia yang mengatur ritmenya', 'Ia tersendat dua kali, lalu menemukan jalannya sendiri. Anda hanya menjaga arah.', { e: -5, r: 4, p: 1 }, 'ajar', { antre: ['fikriLulus', 1] }],
   ['Alihkan ke pembimbing yang lebih longgar', 'Ia mengerti. Bu Laksmi menerimanya. Anda merasa lega dan sedikit kalah.', { e: 2, r: -4, s: -3 }, 'tolak', { antre: ['fikriJauh', 1] }] ] },
-{ id: 'fikriLulus', t: 'Sidang Fikri', tmp: 'sidang', npc: 'fikri', antreSaja: 1, x: 'Pertanyaan terakhir penguji sulit. Fikri terdiam, lalu menoleh sebentar ke arah Anda.', p: [
-  ['Diam, dan mengangguk kecil', 'Ia menarik napas dan menjawab dengan kalimatnya sendiri. Penguji menutup map. “Cukup. Bagus.”', { e: -1, p: 4, r: 5, s: 12 }, 'ajar', { set: 'fikriLulus', antre: ['fikriSurat', 7] }],
-  ['Bantu menjelaskan maksud pertanyaannya', 'Ia tersambung lagi. Ibunya menunggu di luar dengan baju terbaiknya.', { e: -2, p: 2, r: 6, s: 9 }, 'tolong', { set: 'fikriLulus', antre: ['fikriSurat', 7] }] ] },
-{ id: 'fikriJauh', t: 'Nama di buku wisuda', tmp: 'wisuda', npc: 'fikri', antreSaja: 1, x: 'Di buku wisuda, nama Fikri ada di halaman 112. Pembimbingnya bukan Anda. Ia melihat Anda dari kejauhan dan tampak ragu untuk mendekat.', p: [
-  ['Hampiri dan jabat tangannya', '“{Pak} {nama} tetap yang pertama percaya ide saya.” Anda tidak menyangka ia masih ingat.', { e: 2, r: 5, s: 6 }, 'jujur', { antre: ['fikriSurat', 7] }],
-  ['Tersenyum dari jauh', 'Ia membalas, lalu hilang di antara toga dan bunga.', { s: -1 }, 'tunda'] ] },
-{ id: 'fikriSurat', t: 'Paket tanpa nama pengirim', tmp: 'ruang', npc: 'fikri', antreSaja: 1, x: 'Sebuah buku datang lewat pos. Penulisnya: Fikri. Di halaman persembahan ada satu baris: “Untuk yang mau menunggu tiga bulan.”', p: [
+{ id: 'fikriLulus', orang: ['fikri', 'mhs'], t: 'Sidang Fikri', tmp: 'sidang', npc: 'fikri', antreSaja: 1, x: 'Pertanyaan terakhir penguji sulit. Fikri terdiam, lalu menoleh sebentar ke arah Anda.', p: [
+  ['Diam, dan mengangguk kecil', 'Ia menarik napas dan menjawab dengan kalimatnya sendiri. Penguji menutup map. “Cukup. Bagus.”', { e: -1, p: 4, r: 5, s: 12 }, 'ajar', { set: 'fikriLulus', luluskan: 'fikri', antre: ['fikriSurat', 7] }],
+  ['Bantu menjelaskan maksud pertanyaannya', 'Ia tersambung lagi. Ibunya menunggu di luar dengan baju terbaiknya.', { e: -2, p: 2, r: 6, s: 9 }, 'tolong', { set: 'fikriLulus', luluskan: 'fikri', antre: ['fikriSurat', 7] }] ] },
+{ id: 'fikriJauh', orang: ['fikri', 'mhs'], t: 'Nama di buku wisuda', tmp: 'wisuda', npc: 'fikri', antreSaja: 1, x: 'Di buku wisuda, nama Fikri ada di halaman 112. Pembimbingnya bukan Anda. Ia melihat Anda dari kejauhan dan tampak ragu untuk mendekat.', p: [
+  ['Hampiri dan jabat tangannya', '“{Pak} {nama} tetap yang pertama percaya ide saya.” Anda tidak menyangka ia masih ingat.', { e: 2, r: 5, s: 6 }, 'jujur', { luluskan: 'fikri', antre: ['fikriSurat', 7] }],
+  ['Tersenyum dari jauh', 'Ia membalas, lalu hilang di antara toga dan bunga.', { s: -1 }, 'tunda', { luluskan: 'fikri' }] ] },
+{ id: 'fikriSurat', orang: ['fikri', 'alumni'], t: 'Paket tanpa nama pengirim', tmp: 'ruang', npc: 'fikri', antreSaja: 1, x: 'Sebuah buku datang lewat pos. Penulisnya: Fikri. Di halaman persembahan ada satu baris: “Untuk yang mau menunggu tiga bulan.”', p: [
   ['Pajang di rak paling depan', 'Setiap mahasiswa yang datang bertanya itu buku apa. Anda tidak pernah bosan menjawabnya.', { p: 3, r: 4, s: 14, e: 5 }, 'ajar'],
   ['Balas dengan surat tulisan tangan', 'Sudah lama tangan Anda tidak menulis sepanjang itu.', { r: 7, s: 12, e: 3 }, 'jujur'] ] },
 // ---------- Nabila ----------
-{ id: 'nabila1', t: 'Pertanyaan yang tak terjawab', tmp: 'kelas', npc: 'nabila', bobot: 2, x: 'Nabila bertanya sesuatu yang Anda sendiri tidak tahu jawabannya. Kelas mendadak sangat perhatian.', p: [
+{ id: 'nabila1', orang: ['nabila', 'mhs', 6], t: 'Pertanyaan yang tak terjawab', tmp: 'kelas', npc: 'nabila', bobot: 2, x: 'Nabila bertanya sesuatu yang Anda sendiri tidak tahu jawabannya. Kelas mendadak sangat perhatian.', p: [
   ['“Saya tidak tahu. Kita cari bersama.”', 'Pekan depannya Nabila datang membawa jawaban, dan Anda membawa pertanyaan baru.', { p: 3, r: 4, s: 5, e: -2 }, 'jujur', { set: 'nabila', antre: ['nabila2', 2] }],
   ['Jawab sebisanya dengan percaya diri', 'Malamnya Anda sadar jawabannya keliru. Pekan depan Anda meralatnya di depan kelas.', { e: -5, p: 1, s: -2 }, 'jujur'],
   ['“Pertanyaan bagus, jadikan tugas.”', 'Seisi kelas mengerang. Nabila tidak bertanya lagi selama tiga pekan.', { p: -1, r: -3 }, 'tunda'] ] },
-{ id: 'nabila2', t: 'Asisten riset', tmp: 'ruang', npc: 'nabila', antreSaja: 1, x: 'Nabila ingin membantu riset Anda. Ia cepat dan teliti, tetapi sedang memimpin organisasi dan ingin lulus tepat waktu.', p: [
+{ id: 'nabila2', orang: ['nabila', 'mhs'], t: 'Asisten riset', tmp: 'ruang', npc: 'nabila', antreSaja: 1, x: 'Nabila ingin membantu riset Anda. Ia cepat dan teliti, tetapi sedang memimpin organisasi dan ingin lulus tepat waktu.', p: [
   ['Terima, dengan jam kerja yang jelas', 'Ia mengerjakan bagian data dengan rapi. Namanya masuk daftar penulis, dan ia mengecek tiga kali untuk memastikan itu nyata.', { n: 22, r: 4, u: -.6 }, 'tolong', { set: 'nabilaTim', antre: ['nabila3', 6] }],
-  ['Sarankan fokus lulus dulu', 'Ia kecewa sebentar, lalu lulus tujuh semester. “Terima kasih sudah menahan saya, {Pak}.”', { p: 2, r: 4, s: 3 }, 'tolong', { antre: ['nabila3', 7] }] ] },
-{ id: 'nabila3', t: 'Rekan baru', tmp: 'koridor', npc: 'nabila', antreSaja: 1, x: 'Dosen baru diperkenalkan di rapat. Nabila. Ruangannya persis di sebelah ruangan Anda, dan kuncinya juga tanpa gantungan.', p: [
+  ['Sarankan fokus lulus dulu', 'Ia kecewa sebentar, lalu lulus tepat waktu. “Terima kasih sudah menahan saya, {Pak}.”', { p: 2, r: 4, s: 3 }, 'tolong', { antre: ['nabila3', 7] }] ] },
+{ id: 'nabila3', orang: ['nabila', 'alumni'], t: 'Rekan baru', tmp: 'koridor', npc: 'nabila', antreSaja: 1, x: 'Dosen baru diperkenalkan di rapat. Nabila. Ruangannya persis di sebelah ruangan Anda, dan kuncinya juga tanpa gantungan.', p: [
   ['Bagikan semua yang dulu Anda ingin tahu', 'Ia mencatat dua halaman, seperti hari pertama. Riset kalian berikutnya ditulis berdua.', { r: 7, n: 18, s: 9 }, 'tolong'],
   ['Beri gantungan kunci dan ucapan selamat', 'Sederhana. Ia menunjukkannya ke semua orang.', { r: 6, s: 7, u: -.1 }, 'diri'] ] },
 // ---------- Raka: teman, pembanding ----------
@@ -125,12 +126,12 @@ export const KEJADIAN = [
   ['Ulang dari catatan tangan', 'Lebih lama, tapi kali ini Anda menemukan kesalahan yang dulu terlewat.', { n: -16, e: -9, s: 2 }, 'ambisi', { sabar: 1 }],
   ['Tutup laptop, tidur dulu', 'Pagi harinya laptop menyala normal. Tidak ada yang bisa menjelaskan, termasuk laptopnya.', { e: 6, n: -4 }, 'diri', { coba: [.4, 'Pagi harinya tetap mati. Setidaknya Anda menghadapinya dengan kepala segar.', { e: 5, n: -20, u: -.5 }] }] ] },
 { id: 'penulisPertama', t: 'Siapa nama pertama?', tmp: 'ruang', npc: 'laksmi', bobot: 2, x: 'Anda dan Bu Laksmi menulis bersama. Idenya dari beliau, sebagian besar tulisannya dari Anda. Urutan nama belum dibicarakan, dan draf sudah siap kirim.', p: [
-  ['Ajak bicara terbuka soal kontribusi', 'Bu Laksmi tertawa. “Saya menunggu kamu tanya.” Nama Anda di depan, dan ada catatan kontribusi yang jelas.', { n: 14, r: 3, p: 3, s: 4 }, 'jujur', { sabar: 1, set: 'laksmi', antre: ['laksmi2', 4] }],
-  ['Tulis nama beliau di depan', 'Beliau mengembalikannya dengan nama ditukar. “Lain kali jangan mengalah sebelum bicara.”', { n: 10, r: 4 }, 'tolong', { set: 'laksmi', antre: ['laksmi2', 4] }],
+  ['Ajak bicara terbuka soal kontribusi', 'Bu Laksmi tertawa. “Saya menunggu kamu tanya.” Nama Anda di depan, dan ada catatan kontribusi yang jelas.', { n: 14, r: 3, p: 3, s: 4 }, 'jujur', { sabar: 1, set: 'laksmi', antre: ['laksmi2', 15] }],
+  ['Tulis nama beliau di depan', 'Beliau mengembalikannya dengan nama ditukar. “Lain kali jangan mengalah sebelum bicara.”', { n: 10, r: 4 }, 'tolong', { set: 'laksmi', antre: ['laksmi2', 15] }],
   ['Tunda, tunggu beliau yang menyebut', 'Dua pekan berlalu canggung, lalu selesai dalam satu kalimat. Tenggatnya hampir lewat.', { n: 2, e: -4, s: -2 }, 'tunda'] ] },
 { id: 'laksmi2', t: 'Rak buku Bu Laksmi', tmp: 'ruang', npc: 'laksmi', antreSaja: 1, x: 'Bu Laksmi purnatugas bulan depan. Beliau menunjuk rak bukunya. “Ambil yang kamu perlu. Yang penting bukan bukunya, tapi coretan di pinggirnya.”', p: [
-  ['Ambil satu buku, minta ceritanya', 'Di halaman 40 ada tulisan: “Jangan lupa pulang.” Beliau pura-pura tidak ingat kapan menulisnya.', { r: 6, s: 9, n: 6 }, 'rumah'],
-  ['Rapikan jadi pojok baca mahasiswa', 'Rak itu sekarang berdiri di koridor. Setiap hari ada saja yang jongkok membaca coretannya.', { e: -5, p: 5, r: 5, s: 6 }, 'tolong'] ] },
+  ['Ambil satu buku, minta ceritanya', 'Di halaman 40 ada tulisan: “Jangan lupa pulang.” Beliau pura-pura tidak ingat kapan menulisnya.', { r: 6, s: 9, n: 6 }, 'rumah', { set: 'laksmiPurna' }],
+  ['Rapikan jadi pojok baca mahasiswa', 'Rak itu sekarang berdiri di koridor. Setiap hari ada saja yang jongkok membaca coretannya.', { e: -5, p: 5, r: 5, s: 6 }, 'tolong', { set: 'laksmiPurna' }] ] },
 { id: 'datanyaLain', t: 'Hasil yang tidak diharapkan', tmp: 'malam', x: 'Hasil olah data berlawanan dengan dugaan Anda. Kalau tiga data dibuang, hasilnya jadi indah. Tidak ada yang akan tahu.', p: [
   ['Laporkan apa adanya', 'Penelaah menulis: “Temuan yang jujur dan menarik.” Justru bagian itu yang paling banyak ditanyakan.', { n: 12, p: 5, s: 6 }, 'jujur'],
   ['Kumpulkan data tambahan', 'Sebulan lagi di lapangan. Polanya tetap sama, dan sekarang Anda yakin.', { n: 18, e: -9, u: -.6 }, 'ambisi', { sabar: 1 }],
@@ -139,15 +140,15 @@ export const KEJADIAN = [
   ['Kirim permintaan maaf dan berkas yang benar', 'Balasannya: “Kami semua pernah. Omong-omong, bagian itu tidak seburuk itu.”', { n: 4, p: 1, s: 4 }, 'jujur'],
   ['Pura-pura tidak sadar', 'Tiga hari kemudian mereka bertanya dengan sangat sopan. Rasa malunya berbunga.', { e: -5, s: -3 }, 'tunda'],
   ['Sekalian rapikan semua folder', 'Dua jam yang tidak ada di agenda, dan yang paling berguna bulan ini.', { e: -4, a: -14, n: 5 }, 'diri'] ] },
-{ id: 'responden', t: 'Tiga ratus kuesioner', tmp: 'luar', npc: 'mira', x: 'Butuh 300 responden. Baru terkumpul 41, dan delapan di antaranya mengisi “asdfgh”.', p: [
+{ id: 'responden', t: 'Tiga ratus kuesioner', tmp: 'luar', npc: '@mira', x: 'Butuh 300 responden. Baru terkumpul 41, dan delapan di antaranya mengisi “asdfgh”.', p: [
   ['Turun langsung ke pasar', 'Anda pulang dengan 60 jawaban, dua kilo jeruk, dan cerita yang tidak muat di kuesioner.', { n: 20, e: -10, s: 5 }, 'ambisi', { sabar: 1 }],
-  ['Bayar mahasiswa untuk membantu', 'Mira dan timnya selesai dalam sepekan. Mereka belajar mewawancarai orang sungguhan.', { n: 20, u: -1.6, r: 3 }, 'tolong'],
+  ['Bayar mahasiswa untuk membantu', '{mira} dan timnya selesai dalam sepekan. Mereka belajar mewawancarai orang sungguhan.', { n: 20, u: -1.6, r: 3 }, 'tolong'],
   ['Perkecil ruang lingkup risetnya', 'Seratus responden yang dipilih baik ternyata cukup. Anda menulis alasannya dengan jujur.', { n: 10, e: -2 }, 'diri'] ] },
 { id: 'undanganSeminar', t: 'Undangan seminar', tmp: 'ruang', x: 'Email mengundang Anda sebagai pembicara. Bahasanya sangat memuji, biayanya ditanggung sendiri, dan nama Anda salah ketik.', p: [
   ['Cek dulu penyelenggaranya', 'Alamat kantornya ternyata kebun kelapa. Anda membagikan temuan itu ke grup, dan tiga rekan urung mendaftar.', { p: 2, r: 4 }, 'tolong'],
   ['Abaikan', 'Email yang sama datang lagi, kali ini nama Anda salah dengan cara yang berbeda.', { e: 1 }, 'tolak'],
   ['Cari seminar lain yang jelas', 'Seminar kecil di kota sebelah. Pesertanya 30, pertanyaannya tajam, dan Anda pulang dengan dua ide.', { u: -1.2, n: 14, p: 3, e: -4 }, 'ambisi'] ] },
-{ id: 'kolaborasi', t: 'Tawaran kolaborasi', tmp: 'kafe', npc: 'dina', syarat: lv(1), x: 'Dina, dosen baru, ingin menulis bersama Anda. Idenya segar, tetapi berbeda jauh dari bidang yang selama ini Anda tekuni.', p: [
+{ id: 'kolaborasi', t: 'Tawaran kolaborasi', tmp: 'kafe', npc: 'dina', syarat: s => s.pernah.includes('dosenBaru'), x: 'Dina ingin menulis bersama Anda. Idenya segar, tetapi berbeda jauh dari bidang yang selama ini Anda tekuni.', p: [
   ['Coba, belajar bidang baru', 'Dua bulan merasa bodoh lagi. Lama-lama Anda ingat bahwa itulah rasanya belajar.', { n: 16, e: -6, s: 6, r: 3 }, 'ambisi'],
   ['Kenalkan pada orang yang lebih cocok', 'Mereka langsung nyambung. Di ucapan terima kasih artikelnya ada nama Anda.', { r: 5, p: 2 }, 'tolong'],
   ['Tolak dengan jujur, agenda sudah penuh', 'Dina menghargainya. “Terima kasih sudah bilang di awal.”', { e: 2, r: 1 }, 'tolak'] ] },
@@ -155,9 +156,9 @@ export const KEJADIAN = [
   ['Tulis masukan rinci dan ramah', 'Tiga halaman. Penulisnya tidak akan tahu siapa Anda, tapi naskah berikutnya akan lebih baik.', { e: -6, p: 4, s: 5 }, 'tolong', { sabar: 1 }],
   ['Tolak singkat dan jelas', 'Dua kalimat, tepat waktu. Cukup, meski Anda tahu bisa lebih.', { e: -1, p: 1 }, 'tolak'],
   ['Kembalikan, bukan bidang saya', 'Pengelola berterima kasih. Menolak dengan cepat juga bentuk hormat.', { e: 1 }, 'jujur'] ] },
-{ id: 'viral', t: 'Mendadak ramai', tmp: 'ruang', npc: 'mira', syarat: s => s.karya >= 3, x: 'Mira membuat video tentang riset Anda. Sudah ditonton 200 ribu orang. Judulnya sedikit berlebihan, dan komentar mulai saling serang.', p: [
-  ['Buat video penjelasan bersama Mira', 'Anda gugup dan lupa berkedip. Justru itu yang membuat orang percaya.', { p: 7, e: -5, r: 3 }, 'jujur', { sabar: 1 }],
-  ['Minta judulnya diperbaiki', 'Mira memperbaikinya malam itu. Penontonnya turun, pertanyaan yang serius naik.', { p: 4, r: 1 }, 'jujur'],
+{ id: 'viral', t: 'Mendadak ramai', tmp: 'ruang', npc: '@mira', syarat: s => s.karya >= 3, x: '{mira} membuat video tentang riset Anda. Sudah ditonton 200 ribu orang. Judulnya sedikit berlebihan, dan komentar mulai saling serang.', p: [
+  ['Buat video penjelasan bersama {mira}', 'Anda gugup dan lupa berkedip. Justru itu yang membuat orang percaya.', { p: 7, e: -5, r: 3 }, 'jujur', { sabar: 1 }],
+  ['Minta judulnya diperbaiki', '{mira} memperbaikinya malam itu. Penontonnya turun, pertanyaan yang serius naik.', { p: 4, r: 1 }, 'jujur'],
   ['Nikmati saja', 'Tiga hari terkenal. Hari keempat, orang ramai membahas kucing yang bisa naik eskalator.', { p: 2, s: 3 }, 'diri'] ] },
 { id: 'bukuAjar', t: 'Tawaran menulis buku', tmp: 'kafe', syarat: lv(1), x: 'Penerbit ingin catatan kuliah Anda jadi buku. Tenggatnya empat bulan. Anda memperkirakan cukup dua bulan. Perkiraan Anda selama ini biasanya meleset tiga kali lipat.', p: [
   ['Setuju, minta enam bulan', 'Selesai di bulan keenam lewat empat hari. Hampir rekor pribadi.', { k: 2, e: -8, p: 4, u: 1 }, 'diri'],
@@ -184,15 +185,15 @@ export const KEJADIAN = [
   ['Bongkar bersama Mbak Wening', 'Tangan hitam tinta, printer hidup lagi. Keenam mahasiswa itu memberi Anda tepuk tangan.', { e: -4, r: 6, s: 4 }, 'tolong'],
   ['Biayai mereka cetak di luar', 'Rp60 ribu untuk enam wajah lega. Pembelian terbaik bulan ini.', { u: -.1, r: 4, s: 4 }, 'tolong'],
   ['Biarkan mereka duluan, berkas saya nanti', 'Antrean Anda mundur ke sore. Tidak apa-apa.', { a: 5, r: 3 }, 'tunda'] ] },
-{ id: 'oleholeh', t: 'Oleh-oleh sebelum sidang', tmp: 'ruang', npc: 'mira', x: 'Orang tua Mira datang dari jauh membawa sekardus rambutan. Tulus sekali. Sidang Mira besok, dan Anda pengujinya.', p: [
-  ['Terima kasih, minta disimpan sampai lulus', '“Nanti kita makan bersama kalau sudah selesai.” Bapaknya mengangguk hormat. Rambutannya masih segar dua hari kemudian.', { p: 4, r: 4, s: 4 }, 'jujur'],
-  ['Terima, bagikan ke seluruh ruang dosen', 'Semua kebagian, penguji lain juga. Mira tertawa malu.', { r: 3, p: -1 }, 'tolong'],
-  ['Tolak dengan halus', 'Bapaknya terdiam sebentar, lalu paham. Kardus itu ia bagikan ke para satpam.', { p: 3, r: -1 }, 'tolak'] ] },
+{ id: 'oleholeh', umur: ['mira', 7], t: 'Oleh-oleh sebelum sidang', tmp: 'ruang', npc: '@mira', x: 'Orang tua {mira} datang dari jauh membawa sekardus rambutan. Tulus sekali. Sidang {mira} besok, dan Anda pengujinya.', p: [
+  ['Terima kasih, minta disimpan sampai lulus', '“Nanti kita makan bersama kalau sudah selesai.” Bapaknya mengangguk hormat. Rambutannya masih segar dua hari kemudian.', { p: 4, r: 4, s: 4 }, 'jujur', { luluskan: 'mira' }],
+  ['Terima, bagikan ke seluruh ruang dosen', 'Semua kebagian, penguji lain juga. {mira} tertawa malu.', { r: 3, p: -1 }, 'tolong', { luluskan: 'mira' }],
+  ['Tolak dengan halus', 'Bapaknya terdiam sebentar, lalu paham. Kardus itu ia bagikan ke para satpam.', { p: 3, r: -1 }, 'tolak', { luluskan: 'mira' }] ] },
 { id: 'akreditasi', t: 'Tamu penilai datang', tmp: 'rapat', npc: 'harun', sem: 3, x: 'Tim penilai kampus datang pekan depan. Dokumen yang kurang: 47. Pak Harun menatap papan tulis seperti menatap laut.', p: [
   ['Pimpin tim dokumen', 'Empat malam, sebelas kotak martabak. Saat ketua penilai mengangguk, seluruh ruangan ikut bernapas.', { e: -14, p: 8, r: 4 }, 'tolong', { sabar: 1 }],
   ['Ambil bagian yang Anda kuasai', 'Delapan dokumen, rapi, selesai Rabu. Anda pulang makan malam di rumah.', { e: -6, p: 4, r: 1 }, 'diri'],
   ['Bantu sebisanya dari rumah', 'Kontribusi Anda berupa tiga berkas dan banyak emoji semangat.', { e: -1, p: -2, r: -2 }, 'tunda'] ] },
-{ id: 'dosenBaru', t: 'Wajah baru', tmp: 'koridor', npc: 'dina', syarat: lv(1), sem: 5, x: 'Dina, dosen baru, berdiri di koridor memegang kunci tanpa gantungan. “Permisi, {Pak}. Kelas jam sepuluh saya disuruh masuk, tapi materinya bebas dulu.”', p: [
+{ id: 'dosenBaru', t: 'Wajah baru', tmp: 'koridor', npc: 'dina', syarat: lv(1), sem: 3, bobot: 9, x: 'Dina, dosen baru, berdiri di koridor memegang kunci tanpa gantungan. “Permisi, {Pak}. Kelas jam sepuluh saya disuruh masuk, tapi materinya bebas dulu.”', p: [
   ['Temani sampai pintu kelas', '“Cerita saja tentang dirimu dulu,” kata Anda. Terdengar tawa dari dalam sepuluh menit kemudian.', { r: 6, s: 7, e: -2 }, 'tolong', { set: 'dina' }],
   ['Beri spidol yang masih hidup', 'Di kampus ini, spidol yang masih hidup adalah tanda persahabatan.', { r: 4, s: 4 }, 'tolong', { set: 'dina' }],
   ['Semangati, Anda sedang buru-buru', '“Kamu pasti bisa!” Pintu lift menutup di tengah kalimat.', { r: -1, a: -5 }, 'tunda'] ] },
@@ -207,11 +208,11 @@ export const KEJADIAN = [
   ['Koreksi yang tidak ditiduri dulu', 'Kerja selesai separuh, hati penuh seluruhnya.', { e: 4, s: 6, a: 4 }, 'diri'],
   ['Pindahkan dengan sangat hati-hati', 'Ia membuka satu mata, menilai Anda, lalu tidur lagi di laptop.', { a: -6, s: 3 }, 'ambisi'],
   ['Beri nama', 'Namanya sekarang Kuota. Karena selalu dicari dan selalu habis.', { s: 8, r: 2 }, 'diri', { set: 'kuota' }] ] },
-{ id: 'mhsProtes', t: 'Surat dari kelas', tmp: 'ruang', npc: 'nabila', syarat: s => s.sem >= 3, x: 'Perwakilan kelas menyampaikan surat yang sopan: tugas Anda terlalu banyak. Lampirannya tabel tugas dari semua mata kuliah. Rapi sekali.', p: [
+{ id: 'mhsProtes', t: 'Surat dari kelas', tmp: 'ruang', npc: '@nabila', syarat: s => s.sem >= 3, x: 'Perwakilan kelas menyampaikan surat yang sopan: tugas Anda terlalu banyak. Lampirannya tabel tugas dari semua mata kuliah. Rapi sekali.', p: [
   ['Duduk bersama, atur ulang tenggat', 'Dua tugas digabung. Mutunya naik, keluhannya hilang.', { p: 4, r: 5, e: -3 }, 'jujur', { sabar: 1 }],
   ['Jelaskan alasan setiap tugas', 'Sebagian mengerti, sebagian mengangguk supaya cepat selesai.', { p: 1, r: 0, e: -3 }, 'ajar'],
   ['Dulu saya juga begitu', 'Kalimat itu keluar begitu saja. Anda ingat betul siapa yang dulu mengatakannya kepada Anda, dan bagaimana rasanya.', { r: -5, s: -3 }, 'tunda'] ] },
-{ id: 'juaraLomba', t: 'Lomba tingkat nasional', tmp: 'luar', npc: 'tegar', x: 'Tim mahasiswa lolos final lomba nasional. Mereka butuh pendamping tiga hari di luar kota, tepat di pekan tenggat naskah Anda.', p: [
+{ id: 'juaraLomba', t: 'Lomba tingkat nasional', tmp: 'luar', npc: '@tegar', x: 'Tim mahasiswa lolos final lomba nasional. Mereka butuh pendamping tiga hari di luar kota, tepat di pekan tenggat naskah Anda.', p: [
   ['Dampingi mereka', 'Juara tiga. Di kereta pulang mereka tertidur saling bersandar, dan Anda memotretnya.', { e: -7, p: 7, r: 7, s: 8, n: -8 }, 'tolong'],
   ['Latih daring setiap malam', 'Juara harapan. Mereka tetap mengirim foto dengan bangku kosong untuk Anda.', { e: -6, p: 4, r: 4 }, 'ajar'],
   ['Cari pendamping lain, selesaikan naskah', 'Naskah selesai. Raka yang ada di foto kemenangan mereka.', { n: 18, r: -2 }, 'ambisi'] ] },
@@ -242,9 +243,9 @@ export const KEJADIAN = [
 { id: 'rumahImpian', t: 'Brosur perumahan', tmp: 'rumah', syarat: s => s.sem >= 6 && s.u > 12, x: 'Ada rumah kecil dekat kampus. Uang mukanya cukup dengan tabungan sekarang. Cicilannya akan menemani Anda sangat lama.', p: [
   ['Ambil, mulai mencicil', 'Dinding pertama yang Anda cat sendiri miring. Anda memandanginya lama-lama dengan bangga.', { u: -11, r: 7, s: 9 }, 'rumah', { set: 'rumah' }],
   ['Tunggu, sisihkan dulu', 'Brosurnya ditempel di kulkas. Setiap bulan angkanya sedikit lebih dekat.', { u: 1, s: 1 }, 'diri'] ] },
-{ id: 'danaKelas', t: 'Kelas kewirausahaan', tmp: 'kelas', npc: 'mira', x: 'Mira dan timnya ingin membuka usaha minuman, tapi kurang modal Rp800 ribu. “Kalau rugi, kami ganti dari uang saku, {Pak}.”', p: [
+{ id: 'danaKelas', t: 'Kelas kewirausahaan', tmp: 'kelas', npc: '@mira', x: '{mira} dan timnya ingin membuka usaha minuman, tapi kurang modal Rp800 ribu. “Kalau rugi, kami ganti dari uang saku, {Pak}.”', p: [
   ['Ikut menanam modal', 'Tiga bulan kemudian modal kembali, plus es teh gratis seumur hidup, atau setidaknya sampai mereka lulus.', { u: .3, r: 5, s: 4 }, 'tolong'],
-  ['Ajari mereka menawarkan ide ke orang lain', 'Ditolak empat kali, diterima yang kelima. Mira bercerita sambil melompat.', { e: -4, p: 3, r: 4 }, 'ajar'],
+  ['Ajari mereka menawarkan ide ke orang lain', 'Ditolak empat kali, diterima yang kelima. {mira} bercerita sambil melompat.', { e: -4, p: 3, r: 4 }, 'ajar'],
   ['Minta mereka mulai lebih kecil', 'Satu termos, satu meja. Hari ketiga sudah dua termos.', { p: 2, r: 2 }, 'ajar'] ] },
 // ---------- diri ----------
 { id: 'badan', t: 'Badan bicara', tmp: 'malam', bobot: 3, syarat: s => s.en < 45, x: 'Leher kaku, mata berat, dan Anda baru sadar belum minum air sejak pagi. Tapi tinggal sedikit lagi. Selalu tinggal sedikit lagi.', p: [
@@ -266,13 +267,13 @@ export const KEJADIAN = [
 { id: 'piagam', t: 'Penghargaan kecil', tmp: 'wisuda', npc: 'harun', syarat: s => s.p > 50, x: 'Nama Anda disebut sebagai dosen teladan. Piagamnya salah menulis gelar. Anda merasa ada orang lain yang lebih pantas.', p: [
   ['Terima, dan percaya bahwa itu layak', 'Butuh latihan untuk menerima pujian tanpa kata “tapi”. Hari ini Anda berhasil.', { p: 5, s: 9 }, 'diri'],
   ['Sebut nama-nama yang membantu', 'Mbak Wening dan Pak Jaya ikut berdiri. Tepuk tangannya dua kali lebih lama.', { p: 5, r: 8, s: 6 }, 'tolong'] ] },
-{ id: 'hujan', t: 'Hujan di koridor', tmp: 'koridor', npc: 'mira', x: 'Hujan deras, semua orang terjebak di koridor. Mira dan beberapa mahasiswa duduk di lantai. Tidak ada yang bisa pulang.', p: [
+{ id: 'hujan', t: 'Hujan di koridor', tmp: 'koridor', npc: '@mira', x: 'Hujan deras, semua orang terjebak di koridor. {mira} dan beberapa mahasiswa duduk di lantai. Tidak ada yang bisa pulang.', p: [
   ['Ikut duduk di lantai', 'Obrolan tentang cita-cita, mi instan, dan rasa takut. Hujan berhenti dan tidak ada yang langsung berdiri.', { r: 7, s: 7, e: 2 }, 'ajar'],
   ['Kembali ke ruangan, lanjut kerja', 'Bunyi hujan, layar, dan tiga paragraf yang mengalir begitu saja.', { n: 16, e: -2 }, 'ambisi'],
   ['Terobos hujan', 'Basah kuyup, tapi sampai rumah sebelum gelap.', { e: -3, r: 2 }, 'rumah'] ] },
-{ id: 'mhsMenangis', t: 'Pintu setengah terbuka', tmp: 'ruang', npc: 'mira', x: 'Mira datang untuk bertanya soal tugas, lalu tiba-tiba menangis. Ia minta maaf berkali-kali sambil mencari tisu.', p: [
+{ id: 'mhsMenangis', t: 'Pintu setengah terbuka', tmp: 'ruang', npc: '@mira', x: '{mira} datang untuk bertanya soal tugas, lalu tiba-tiba menangis. Ia minta maaf berkali-kali sambil mencari tisu.', p: [
   ['Tutup laptop, dengarkan', 'Anda tidak memberi nasihat, hanya tisu dan waktu. Sebelum pulang Anda memberinya kontak layanan konseling kampus.', { e: -6, r: 7, s: 5 }, 'tolong', { sabar: 1 }],
-  ['Tanya siapa yang bisa menemaninya', 'Dua temannya datang sepuluh menit kemudian. Mira tidak pulang sendirian hari itu.', { e: -3, r: 5, s: 3 }, 'tolong'],
+  ['Tanya siapa yang bisa menemaninya', 'Dua temannya datang sepuluh menit kemudian. {mira} tidak pulang sendirian hari itu.', { e: -3, r: 5, s: 3 }, 'tolong'],
   ['Beri ruang, tawarkan bicara besok', 'Ia mengangguk. Besoknya ia benar-benar datang, lebih tenang.', { e: -1, r: 2 }, 'tunda'] ] },
 // ---------- keluarga: lajang ----------
 { id: 'lajang1', t: 'Karena kamu masih sendiri', tmp: 'rapat', npc: 'harun', syarat: lajang, x: '“Untuk tugas luar kota akhir pekan ini, {Pak} {nama} saja, ya? Kan belum ada yang menunggu di rumah.” Semua tertawa ramah.', p: [
@@ -288,7 +289,7 @@ export const KEJADIAN = [
   ['Minta waktu untuk menata diri', 'Ia mengangguk pelan. Kalian tetap berjalan bersama, dengan langkah yang lebih hati-hati.', { s: 1, r: 1 }, 'jujur', { antre: ['lajang3', 4] }],
   ['Jujur, belum siap berbagi hidup', 'Kalian berpisah baik-baik. Buku itu tetap di rak Anda.', { s: -7, r: -5 }, 'jujur'] ] },
 { id: 'lajang4', t: 'Makan malam sendiri', tmp: 'malam', syarat: lajang, x: 'Nasi bungkus untuk satu orang, untuk ketiga kalinya pekan ini. Rumah sangat rapi dan sangat sunyi.', p: [
-  ['Undang rekan-rekan makan bersama', 'Raka membawa sambal, Dina membawa gitar. Piring kotor belum pernah semenyenangkan ini.', { r: 9, s: 7, e: -3, u: -.3 }, 'jujur'],
+  ['Undang rekan-rekan makan bersama', 'Raka membawa sambal, Mbak Wening membawa kerupuk. Piring kotor belum pernah semenyenangkan ini.', { r: 9, s: 7, e: -3, u: -.3 }, 'jujur'],
   ['Ikut kelas masak', 'Sayur asem Anda terlalu asam. Teman sekelas Anda bilang namanya memang begitu.', { s: 6, r: 5, u: -.4 }, 'diri'],
   ['Kerja lagi, mumpung sepi', 'Sunyi memang membantu. Sampai Anda menyadari sudah tiga hari tidak bicara dengan siapa pun di luar kampus.', { n: 16, s: -5 }, 'ambisi'] ] },
 // ---------- keluarga: pasangan ----------
@@ -351,7 +352,7 @@ export const KEJADIAN = [
 // ---------- tempat kerja ----------
 { id: 'swasta1', t: 'Target mahasiswa baru', tmp: 'rapat', npc: 'harun', syarat: di('swasta'), bobot: 2, x: 'Pendaftar tahun ini turun. Setiap dosen diminta ikut mengenalkan kampus ke sekolah-sekolah, di sela jam mengajar.', p: [
   ['Buat kelas contoh di sekolah', 'Anda mengajar 30 menit, bukan membagikan brosur. Empat siswa mendaftar karena “dosennya seru”.', { e: -7, p: 5, s: 4 }, 'ajar'],
-  ['Ajak alumni bercerita', 'Cerita Tegar tentang jaga malam dan wisuda membuat aula hening. Pendaftar naik.', { e: -4, p: 4, r: 4 }, 'tolong'],
+  ['Ajak alumni bercerita', 'Cerita seorang alumni tentang jaga malam dan wisuda membuat aula hening. Pendaftar naik.', { e: -4, p: 4, r: 4 }, 'tolong'],
   ['Bagikan brosur secukupnya', 'Brosurnya dipakai sebagai kipas. Cuacanya memang panas.', { e: -3, p: -1 }, 'tunda'] ] },
 { id: 'swasta2', t: 'Rangkap tiga', tmp: 'ruang', npc: 'wening', syarat: di('swasta'), x: 'Kampus Anda kecil, jadi semua orang merangkap. Pekan ini Anda dosen, pengelola situs web, dan juru foto.', p: [
   ['Jalani, sambil belajar hal baru', 'Situs web kampus kini punya foto yang tidak buram. Anda diam-diam bangga.', { e: -8, p: 4, r: 4 }, 'tolong'],
@@ -369,7 +370,7 @@ export const KEJADIAN = [
   ['Siapkan rencana cadangan', 'Anda melamar ke dua tempat. Perpanjangan datang di hari terakhir, dan Anda tetap merasa lebih kuat karena punya pilihan.', { e: -5, s: 4, u: .5 }, 'diri'],
   ['Menunggu sambil berharap', 'Dua pekan tidur tidak nyenyak. Suratnya datang jam empat sore di hari terakhir.', { e: -8, s: -4 }, 'tunda'] ] },
 { id: 'kontrak2', t: 'Seragam yang berbeda', tmp: 'wisuda', npc: 'raka', syarat: s => s.kerja === 'kontrak' && !s.tetap, x: 'Foto bersama dosen. Panitia berkata, “Yang dosen tetap di depan dulu, ya.” Anda berdiri di tepi, tidak yakin harus maju atau mundur.', p: [
-  ['Berdiri di mana pun, dengan tegak', 'Nabila dan teman-temannya berlari mengajak berfoto. Di foto itu, Anda di tengah.', { s: 8, r: 5 }, 'diri'],
+  ['Berdiri di mana pun, dengan tegak', '{nabila} dan teman-temannya berlari mengajak berfoto. Di foto itu, Anda di tengah.', { s: 8, r: 5 }, 'diri'],
   ['Raka menarik Anda ke depan', '“Sini. Kita masuk di hari yang sama.” Tidak ada yang keberatan.', { r: 8, s: 7 }, 'jujur'] ] },
 // ---------- jabatan ----------
 { id: 'kap1', t: 'Dua proposal, satu anggaran', tmp: 'rapat', syarat: s => s.jab.some(j => j.id === 'kaprodi' || j.id === 'dekan'), bobot: 4, x: 'Anggaran cukup untuk satu: memperbaiki laboratorium yang bocor, atau mengirim mahasiswa ke lomba nasional. Dua tim menatap Anda.', p: [
@@ -405,8 +406,8 @@ export const KEJADIAN = [
   ['“Kakakmu dulu duduk di belakang.”', 'Tawa pecah. Kabar itu sampai ke kakaknya sebelum kelas selesai.', { s: 10, r: 6 }, 'ajar'],
   ['Hitung diam-diam umur Anda', 'Hasilnya tidak perlu diumumkan.', { s: 4, e: 1 }, 'diri'] ] },
 { id: 'ruangLama', t: 'Kunci lama', tmp: 'ruang', npc: 'jaya', syarat: s => s.sem >= 20, x: 'Pak Jaya purnatugas hari ini. Ia menyerahkan gantungan kunci dari kayu yang diukir sendiri. “Maaf telat, {Pak}. Dulu waktu {Pak} {nama} baru masuk, gantungannya copot.”', p: [
-  ['Peluk beliau', 'Bertahun-tahun, satu pelukan. Tidak ada pidato yang lebih baik.', { s: 15, r: 8 }, 'jujur'],
-  ['Kumpulkan semua orang untuk melepasnya', 'Aula penuh. Rektor antre di belakang mahasiswa untuk bersalaman.', { s: 12, r: 10, p: 3, e: -4 }, 'tolong'] ] },
+  ['Peluk beliau', 'Bertahun-tahun, satu pelukan. Tidak ada pidato yang lebih baik.', { s: 15, r: 8 }, 'jujur', { set: 'jayaPurna' }],
+  ['Kumpulkan semua orang untuk melepasnya', 'Aula penuh. Rektor antre di belakang mahasiswa untuk bersalaman.', { s: 12, r: 10, p: 3, e: -4 }, 'tolong', { set: 'jayaPurna' }] ] },
 { id: 'warisan', t: 'Pertanyaan Dina', tmp: 'kafe', npc: 'dina', syarat: s => s.lv >= 3, x: '“Kalau bisa mengulang dari awal,” tanya Dina, “apa yang akan {Pak} {nama} lakukan berbeda?”', p: [
   ['“Lebih sering pulang.”', 'Dina menutup laptopnya sore itu dan pulang jam lima.', { r: 8, s: 6 }, 'rumah'],
   ['“Lebih berani bertanya.”', 'Ia mencatatnya. Di rapat berikutnya, tangannya terangkat paling pertama.', { p: 3, s: 7 }, 'jujur'],
@@ -481,44 +482,51 @@ export const KEJADIAN_S3 = [
 // ---------- chat: [dari, pesan, pesan saat lelah, balasan[label, tanggapan, efek, tag, sabar]] ----------
 const C = (id, d, x, l, p, syarat) => ({ id, d, x, l, p, syarat });
 export const CHAT = [
-C('c1', 'fikri', 'Selamat sore {Pak}, maaf mengganggu waktunya. Izin bertanya, besok {Pak} ada di kampus?', 'Besok di kampus {Pak}?', [['Ada, jam 10 ya', 'Siap {Pak}! Saya datang jam 9.', { r: 3, e: -2 }, 'tolong', 1], ['Lihat jadwal di pintu ruangan', 'Baik {Pak}, terima kasih.', { r: -1 }, 'tolak'], ['Balas besok pagi', 'Pesan terkirim jam 06.12. Dibalas jam 06.13.', { e: 2, r: 1 }, 'diri']]),
-C('c2', 'nabila', '{Pak}, tugasnya 5 halaman itu termasuk sampul?', '{Pak}, sampul dihitung?', [['Tidak termasuk 🙂', 'Aduh. Baik {Pak} 😭', { r: 2 }, 'ajar'], ['Yang penting isinya', 'Kalau isinya 2 halaman tapi padat, {Pak}?', { r: 3, s: 2 }, 'ajar', 1]]),
+C('c1', '@tegar', 'Selamat sore {Pak}, maaf mengganggu waktunya. Izin bertanya, besok {Pak} ada di kampus?', 'Besok di kampus {Pak}?', [['Ada, jam 10 ya', 'Siap {Pak}! Saya datang jam 9.', { r: 3, e: -2 }, 'tolong', 1], ['Lihat jadwal di pintu ruangan', 'Baik {Pak}, terima kasih.', { r: -1 }, 'tolak'], ['Balas besok pagi', 'Pesan terkirim jam 06.12. Dibalas jam 06.13.', { e: 2, r: 1 }, 'diri']]),
+C('c2', '@nabila', '{Pak}, tugasnya 5 halaman itu termasuk sampul?', '{Pak}, sampul dihitung?', [['Tidak termasuk 🙂', 'Aduh. Baik {Pak} 😭', { r: 2 }, 'ajar'], ['Yang penting isinya', 'Kalau isinya 2 halaman tapi padat, {Pak}?', { r: 3, s: 2 }, 'ajar', 1]]),
 C('c3', 'raka', 'Kopi? Aku butuh manusia yang bukan mahasiswa selama 15 menit.', 'Kopi?', [['Lima menit lagi aku turun', 'Kutraktir. Jangan kaget, aku lagi baik.', { e: 4, r: 4, s: 4 }, 'diri'], ['Lagi dikejar tenggat', 'Oke. Kutaruh gorengan di mejamu.', { n: 4, r: 1 }, 'ambisi']]),
 C('c4', 'wening', '{Pak} {nama}, daftar nilai ditunggu sampai jam 3 sore, ya. Tinggal {Pak} dan dua orang lagi 🙏', 'Nilai ditunggu jam 3, {Pak}.', [['Saya selesaikan sekarang', 'Terima kasih, {Pak}! Saya doakan printernya sehat.', { a: -12, e: -4 }, 'tolong'], ['Boleh besok pagi, Mbak?', 'Saya usahakan bilang sistemnya lambat, {Pak}. Memang lambat, kok.', { a: 4, r: 1, e: 1 }, 'tunda']]),
 C('c5', 'harun', 'Selamat malam. Mohon izin, besok bisa menggantikan saya di acara pembukaan? Cukup duduk dan tersenyum.', 'Besok gantikan saya di acara, ya.', [['Siap, Pak', 'Terima kasih. Konsumsinya enak.', { p: 2, e: -4 }, 'tolong', 1], ['Mohon maaf, besok penuh', 'Baik, tidak apa-apa. Saya minta Raka.', { e: 2, r: -1 }, 'tolak'], ['Bisa, setengah acara saja', 'Setuju. Senyumnya yang penting.', { p: 1, e: -1 }, 'diri']]),
-C('c6', 'mira', '{Pak}, saya lulus!! 😭😭 Ibu saya nangis. Saya juga. Kucing saya bingung.', '{Pak}, saya lulus!! 😭', [['Selamat, Mira! Saya bangga', 'Boleh saya cetak chat ini, {Pak}?', { s: 9, r: 4 }, 'ajar'], ['Selamat! Salam untuk ibumu', 'Ibu saya balas salam, dikirimi rendang ya {Pak}.', { s: 7, r: 5 }, 'tolong']], s => s.sem >= 2),
 C('c7', 'pas', 'Pulang jam berapa? Aku masak yang kamu suka.', 'Jam berapa pulang?', [['Setengah jam lagi', 'Hati-hati. Jangan mampir rapat.', { r: 6, s: 4, e: 2 }, 'rumah'], ['Makan duluan, masih ada kerjaan', 'Oke. Kusisihkan.', { r: -4, n: 8 }, 'ambisi']], pas),
 C('c8', 'anak', 'aku pinjam hp. kapan pulang? aku sudah bisa salto', 'kapan pulang', [['Sekarang juga. Jangan salto dulu', 'terlanjur', { r: 7, s: 6 }, 'rumah'], ['Sebentar lagi ya', 'sebentar itu berapa jam', { r: -3, n: 6 }, 'tunda']], s => s.kel.anak >= 5),
 C('c9', 'ibu', 'NAK SUDAH MAKAN. IBU TIDAK MARAH INI HURUFNYA BESAR SENDIRI', 'NAK SUDAH MAKAN', [['Sudah, Bu. Ibu sudah?', 'SUDAH. SAYUR BENING. PULANGLAH KALAU SEMPAT', { r: 6, s: 5 }, 'rumah'], ['Telepon langsung', 'Dua puluh menit bercerita tentang tetangga. Anda tersenyum terus.', { r: 9, s: 6, e: -1 }, 'rumah', 1]], ibu),
-C('c10', 'tegar', '{Pak}, saya ditanya orang tua kapan wisuda. Saya jawab “segera”. Segera itu kapan ya, {Pak}?', '{Pak}, kapan saya wisuda?', [['Kirim bab empatmu malam ini', 'Siap. Saya ketik sambil deg-degan.', { r: 3, e: -3 }, 'ajar', 1], ['Segera itu kamu yang tentukan', 'Dalam sekali, {Pak}. Saya buka laptop.', { r: 2, s: 2 }, 'ajar']]),
+C('c10', '@tegar', '{Pak}, saya ditanya orang tua kapan wisuda. Saya jawab “segera”. Segera itu kapan ya, {Pak}?', '{Pak}, kapan saya wisuda?', [['Kirim bab empatmu malam ini', 'Siap. Saya ketik sambil deg-degan.', { r: 3, e: -3 }, 'ajar', 1], ['Segera itu kamu yang tentukan', 'Dalam sekali, {Pak}. Saya buka laptop.', { r: 2, s: 2 }, 'ajar']]),
 C('c11', 'raka', 'Artikelku ditolak. Lagi. Alasannya “kurang kontribusi”. Kontribusiku ke kopi kampus padahal besar.', 'Artikelku ditolak lagi.', [['Sini, kubaca drafmu', 'Serius? Kamu sahabat terbaik yang masih bernapas.', { r: 7, e: -5 }, 'tolong', 1], ['Aku juga pernah. Kirim ke tempat lain', 'Oke. Dendam positif.', { r: 4 }, 'jujur']]),
 C('c12', 'wening', '{Pak}, ada paket di TU. Bentuknya buku, baunya seperti jurnal.', 'Ada paket, {Pak}.', [['Terima kasih, saya ambil', 'Sekalian tanda tangan tiga berkas ya, {Pak} 😄', { a: -6, s: 3 }, 'diri'], ['Titip dulu, Mbak', 'Siap. Saya taruh jauh dari kopi.', { r: 1 }, 'tunda']]),
-C('c13', 'nabila', '{Pak}, kelompok saya empat orang, yang kerja satu. Saya. Boleh kelompoknya saya dan saya?', '{Pak}, teman kelompok saya tidak kerja.', [['Kumpulkan mereka, saya dampingi', 'Mereka datang semua, {Pak}. Ternyata bingung, bukan malas.', { r: 5, e: -4, p: 1 }, 'tolong', 1], ['Tulis kontribusi tiap anggota', 'Wah, mendadak semuanya online.', { p: 2, r: 2 }, 'jujur']]),
-C('c14', 'dina', 'Mohon izin, {Pak}. Mahasiswa saya diam semua waktu ditanya. Itu normal?', 'Mahasiswa saya diam semua, {Pak}.', [['Sangat normal. Coba beri waktu 10 detik', 'Detik kedelapan ada yang angkat tangan!!', { r: 5, s: 4 }, 'tolong'], ['Kadang saya juga bertanya ke cicak', 'Sekarang saya merasa punya teman.', { r: 5, s: 3 }, 'jujur']], lv(1)),
+C('c13', '@nabila', '{Pak}, kelompok saya empat orang, yang kerja satu. Saya. Boleh kelompoknya saya dan saya?', '{Pak}, teman kelompok saya tidak kerja.', [['Kumpulkan mereka, saya dampingi', 'Mereka datang semua, {Pak}. Ternyata bingung, bukan malas.', { r: 5, e: -4, p: 1 }, 'tolong', 1], ['Tulis kontribusi tiap anggota', 'Wah, mendadak semuanya online.', { p: 2, r: 2 }, 'jujur']]),
+C('c14', 'dina', 'Mohon izin, {Pak}. Mahasiswa saya diam semua waktu ditanya. Itu normal?', 'Mahasiswa saya diam semua, {Pak}.', [['Sangat normal. Coba beri waktu 10 detik', 'Detik kedelapan ada yang angkat tangan!!', { r: 5, s: 4 }, 'tolong'], ['Kadang saya juga bertanya ke cicak', 'Sekarang saya merasa punya teman.', { r: 5, s: 3 }, 'jujur']], s => s.pernah.includes('dosenBaru')),
 C('c15', 'mitra', 'Selamat siang. Ada undangan bicara Sabtu ini, dua jam, honor menarik. Berminat?', 'Sabtu ini bisa bicara dua jam?', [['Berminat', 'Bagus. Pesertanya 80 orang dan semuanya suka bertanya.', { u: 2, e: -6, p: 1 }, 'uang'], ['Sabtu untuk keluarga dan istirahat', 'Saya hormati. Jarang ada yang menjawab begitu.', { e: 3, r: 4 }, 'diri']]),
 C('c16', 'harun', 'Maaf, tadi stiker kucing itu salah kirim. Maksud saya jadwal ujian.', 'Tadi salah kirim. Ini jadwal ujian.', [['Stikernya bagus, Pak', 'Dari cucu saya. Ada 40 lagi.', { r: 5, s: 5 }, 'jujur'], ['Baik, Pak. Jadwal diterima', 'Terima kasih. Mohon stikernya dilupakan.', { a: -4 }, 'diri']]),
-C('c17', 'fikri', '{Pak}, saya mau jujur. Yang saya kirim kemarin itu versi yang salah. Yang benar juga belum bagus.', '{Pak}, yang kemarin salah kirim.', [['Terima kasih sudah jujur. Kirim yang benar', 'Rasanya lega, {Pak}. Deg-degan, tapi lega.', { r: 4, s: 3 }, 'jujur'], ['Kita bahas besok saja', 'Siap {Pak}. Saya perbaiki malam ini.', { e: 2, r: 1 }, 'diri']]),
+C('c17', '@fikri', '{Pak}, saya mau jujur. Yang saya kirim kemarin itu versi yang salah. Yang benar juga belum bagus.', '{Pak}, yang kemarin salah kirim.', [['Terima kasih sudah jujur. Kirim yang benar', 'Rasanya lega, {Pak}. Deg-degan, tapi lega.', { r: 4, s: 3 }, 'jujur'], ['Kita bahas besok saja', 'Siap {Pak}. Saya perbaiki malam ini.', { e: 2, r: 1 }, 'diri']], s => s.mhs.fikri.i > 0 || (s.pernah.includes('fikri1') && !s.pernah.includes('fikri2'))),
 C('c18', 'raka', 'Taruhan. Rapat nanti selesai jam berapa? Aku pegang jam 5.', 'Rapat nanti lama, ya.', [['Jam 6', 'Jam 6.10. Kamu menang sebungkus kacang.', { r: 4, s: 4 }, 'diri'], ['Kita bantu supaya cepat', 'Berani sekali. Aku di belakangmu, secara harfiah.', { p: 2, r: 2, e: -2 }, 'jujur']]),
-C('c19', 'mira', '{Pak}, boleh minta surat rekomendasi? Tenggatnya… hari ini. Maaf sekali 🙏🙏🙏', '{Pak}, minta surat rekomendasi. Hari ini.', [['Saya buatkan. Lain kali jangan mepet', 'Janji! Dan diterima, {Pak}!!', { r: 5, e: -5, s: 3 }, 'tolong', 1], ['Mohon maaf, hari ini tidak sempat', 'Baik {Pak}, saya yang salah. Terima kasih.', { r: -3, e: 1 }, 'tolak'], ['Kirim drafnya, saya sunting', 'Cepat sekali selesainya, {Pak}!', { r: 3, e: -2 }, 'ajar']]),
+C('c19', '@mira', '{Pak}, boleh minta surat rekomendasi? Tenggatnya… hari ini. Maaf sekali 🙏🙏🙏', '{Pak}, minta surat rekomendasi. Hari ini.', [['Saya buatkan. Lain kali jangan mepet', 'Janji! Dan diterima, {Pak}!!', { r: 5, e: -5, s: 3 }, 'tolong', 1], ['Mohon maaf, hari ini tidak sempat', 'Baik {Pak}, saya yang salah. Terima kasih.', { r: -3, e: 1 }, 'tolak'], ['Kirim drafnya, saya sunting', 'Cepat sekali selesainya, {Pak}!', { r: 3, e: -2 }, 'ajar']]),
 C('c20', 'jaya', '{Pak}, lampu ruangan masih nyala. Mau saya matikan atau orangnya masih di dalam?', 'Masih di ruangan, {Pak}?', [['Masih. Saya pulang sekarang, Pak', 'Saya tunggu di gerbang. Hati-hati.', { e: 5, r: 3 }, 'diri'], ['Sejam lagi, Pak', 'Saya antar teh, ya.', { n: 9, e: -4, r: 2 }, 'ambisi']]),
 C('c21', 'pas', 'Lihat langit. Bagus banget. Itu saja.', 'Lihat langit deh.', [['Lihat. Bagus', 'Nah. Sekarang lanjut kerja.', { s: 7, r: 5 }, 'rumah'], ['Nanti ya, lagi ribet', 'Sudah gelap 🙂', { r: -3 }, 'tunda']], pas),
-C('c22', 'tegar', '{Pak}, kalau IPK saya segini, saya masih punya masa depan?', '{Pak}, IPK saya jelek.', [['Masa depan tidak pernah tanya IPK dua kali', 'Saya jadikan status, {Pak}.', { r: 5, s: 4 }, 'jujur'], ['Punya. Mari kita susun rencananya', 'Besok jam 8 saya sudah di depan pintu.', { r: 5, e: -3, p: 1 }, 'tolong', 1]]),
+C('c22', '@tegar', '{Pak}, kalau IPK saya segini, saya masih punya masa depan?', '{Pak}, IPK saya jelek.', [['Masa depan tidak pernah tanya IPK dua kali', 'Saya jadikan status, {Pak}.', { r: 5, s: 4 }, 'jujur'], ['Punya. Mari kita susun rencananya', 'Besok jam 8 saya sudah di depan pintu.', { r: 5, e: -3, p: 1 }, 'tolong', 1]]),
 C('c23', 'laksmi', 'Jangan lupa makan siang. Saya serius. Artikel bisa direvisi, lambung tidak.', 'Makan dulu.', [['Siap, Bu. Saya makan sekarang', 'Bagus. Foto piringnya.', { e: 5, r: 3 }, 'diri'], ['Sebentar lagi, Bu', 'Saya sudah di depan pintu ruanganmu membawa lemper.', { e: 4, r: 5, s: 3 }, 'tunda']]),
-C('c24', 'nabila', 'Terima kasih kelasnya hari ini, {Pak}. Baru kali ini saya mengerti kenapa ini penting.', 'Terima kasih kelasnya, {Pak}.', [['Terima kasih kembali. Itu membuat hari saya', 'Hari saya juga, {Pak} 😊', { s: 10 }, 'jujur'], ['Pekan depan lebih seru lagi', 'Saya duduk paling depan.', { s: 6, p: 1, e: -1 }, 'ajar']]),
+C('c24', '@nabila', 'Terima kasih kelasnya hari ini, {Pak}. Baru kali ini saya mengerti kenapa ini penting.', 'Terima kasih kelasnya, {Pak}.', [['Terima kasih kembali. Itu membuat hari saya', 'Hari saya juga, {Pak} 😊', { s: 10 }, 'jujur'], ['Pekan depan lebih seru lagi', 'Saya duduk paling depan.', { s: 6, p: 1, e: -1 }, 'ajar']]),
 C('c25', 'raka', 'Ada lowongan hibah kecil. Tenggat Jumat. Kita ini nekat atau berpengalaman?', 'Ada hibah, tenggat Jumat.', [['Nekat. Ayo', 'Terkirim jam 23.58. Tradisi terjaga.', { e: -7, u: 2, r: 4, p: 1 }, 'ambisi'], ['Tahun depan, dengan persiapan', 'Dewasa sekali. Aku catat di kalender.', { e: 2, r: 1 }, 'diri']]),
 C('c26', 'wening', '{Pak}, sistemnya sedang gangguan. Data kemarin perlu diisi ulang. Saya juga sedih.', 'Data harus diisi ulang, {Pak}.', [['Kita kerjakan sama-sama, Mbak', 'Selesai setengah jam. Ternyata lebih cepat berdua.', { a: -8, r: 5, e: -4 }, 'tolong', 1], ['Besok saja kalau sudah normal', 'Betul, {Pak}. Sistemnya juga butuh istirahat.', { a: 7, e: 2 }, 'diri']]),
 C('c27', 'ibu', 'NAK IBU LIHAT KAMU DI TELEVISI. TERNYATA MIRIP SAJA', 'IBU LIHAT ORANG MIRIP KAMU', [['Hahaha, lebih rapi mana, Bu?', 'DIA. TAPI IBU PILIH KAMU', { s: 8, r: 6 }, 'rumah'], ['Nanti malam saya mampir, Bu', 'IBU MASAK KALAU BEGITU', { r: 9, s: 5 }, 'rumah']], ibu),
-C('c28', 'fikri', '{Pak}, kalau sidang nanti saya lupa semuanya, bagaimana?', '{Pak}, saya takut sidang.', [['Napas dulu, lalu ceritakan saja risetmu', 'Kalau cerita saya bisa, {Pak}.', { r: 5, s: 4 }, 'tolong'], ['Latihan dengan saya besok', 'Saya bawa gorengan sebagai penguji ketiga.', { r: 6, e: -4, p: 1 }, 'ajar', 1]]),
-C('c29', 'dina', '{Pak}, saya ditunjuk panitia. Panitia apa, belum ada yang tahu.', 'Saya ditunjuk panitia, {Pak}.', [['Tanya dulu tugas dan tenggatnya', 'Ternyata tiga panitia. Saya ambil satu.', { r: 4, s: 2 }, 'jujur'], ['Selamat datang di dunia nyata', 'Stiker menangis.', { r: 3, s: 3 }, 'diri']], lv(1)),
+C('c28', '@fikri', '{Pak}, kalau sidang nanti saya lupa semuanya, bagaimana?', '{Pak}, saya takut sidang.', [['Napas dulu, lalu ceritakan saja risetmu', 'Kalau cerita saya bisa, {Pak}.', { r: 5, s: 4 }, 'tolong'], ['Latihan dengan saya besok', 'Saya bawa gorengan sebagai penguji ketiga.', { r: 6, e: -4, p: 1 }, 'ajar', 1]], s => s.mhs.fikri.i > 0 ? s.sem - s.mhs.fikri.masuk >= 6 : s.pernah.includes('fikri3')),
+C('c29', 'dina', '{Pak}, saya ditunjuk panitia. Panitia apa, belum ada yang tahu.', 'Saya ditunjuk panitia, {Pak}.', [['Tanya dulu tugas dan tenggatnya', 'Ternyata tiga panitia. Saya ambil satu.', { r: 4, s: 2 }, 'jujur'], ['Selamat datang di dunia nyata', 'Stiker menangis.', { r: 3, s: 3 }, 'diri']], s => s.pernah.includes('dosenBaru')),
 C('c30', 'anak', 'aku menang lomba lari!! juara 4', 'aku juara 4', [['Hebat! Kita rayakan pakai es krim', 'juara 4 dapat es krim 4', { r: 8, s: 8, u: -.1 }, 'rumah'], ['Juara 4 itu hebat sekali', 'aku tahu', { r: 6, s: 6 }, 'rumah']], s => s.kel.anak >= 5),
-C('c31', 'mira', '{Pak}, kelas besok jadi luring atau daring? Di grup ada tiga versi.', 'Besok luring atau daring, {Pak}?', [['Luring, ruang 204, jam 10', 'Terima kasih! Langsung saya umumkan sebelum muncul versi keempat.', { r: 3, p: 1 }, 'jujur'], ['Ikut pengumuman resmi saja', 'Pengumuman resminya yang mana, {Pak}? 😭', { r: -1 }, 'tunda']]),
-C('c32', 'mitra', 'Karyawan saya alumni Anda. Kerjanya bagus. Saya cuma mau bilang itu.', 'Alumni Anda kerjanya bagus.', [['Terima kasih, itu berarti sekali', 'Kapan-kapan mampir. Ia masih sering mengutip Anda.', { s: 10, p: 2 }, 'jujur'], ['Siapa namanya?', 'Tegar. Yang dulu sering ketiduran, katanya.', { s: 9, r: 3 }, 'ajar']], s => s.sem >= 8 && s.flag.tegarBantu),
+C('c31', '@mira', '{Pak}, kelas besok jadi luring atau daring? Di grup ada tiga versi.', 'Besok luring atau daring, {Pak}?', [['Luring, ruang 204, jam 10', 'Terima kasih! Langsung saya umumkan sebelum muncul versi keempat.', { r: 3, p: 1 }, 'jujur'], ['Ikut pengumuman resmi saja', 'Pengumuman resminya yang mana, {Pak}? 😭', { r: -1 }, 'tunda']]),
+C('c32', 'mitra', 'Karyawan saya alumni Anda. Kerjanya bagus. Saya cuma mau bilang itu.', 'Alumni Anda kerjanya bagus.', [['Terima kasih, itu berarti sekali', 'Kapan-kapan mampir. Ia masih sering mengutip Anda.', { s: 10, p: 2 }, 'jujur'], ['Siapa namanya?', '{alumni}. Katanya dulu sering ketiduran di kelas Anda.', { s: 9, r: 3 }, 'ajar']], s => s.alumni.length > 0),
+C('a1', '@alumni', '{Pak} {nama}, ini {alumni}. Saya sekarang {kerja}. Tadi ada yang bertanya siapa guru saya, saya sebut nama {Pak} {nama}.', '{Pak}, ini {alumni}. Masih ingat?', [['Tentu ingat. Bangga sekali', 'Sekarang saya yang bangga, {Pak}.', { s: 9, r: 4 }, 'ajar'], ['Kapan main ke kampus?', 'Pekan depan! Saya bawa cerita banyak.', { s: 6, r: 6 }, 'jujur']], s => s.alumni.length > 0),
+C('a2', '@alumni', '{Pak}, ini {alumni}. Kerjaan saya sekarang {kerja}. Berat, tapi saya ingat kata {Pak}: kerjakan yang di depan mata dulu.', '{Pak}, ini {alumni}. Saya mau cerita.', [['Cerita saja, saya dengarkan', 'Empat puluh menit. Suaranya jauh lebih ringan di akhir.', { r: 7, s: 5, e: -3 }, 'tolong', 1], ['Kamu sudah sejauh ini. Teruskan', 'Kalimat itu saya simpan, {Pak}.', { r: 4, s: 5 }, 'ajar']], s => s.alumni.length > 1),
+C('a3', '@alumni', 'Reuni kecil angkatan kami Sabtu ini, {Pak}. Semua sepakat, kurang lengkap kalau {Pak} {nama} tidak ada. Salam, {alumni}.', 'Sabtu ada reuni kecil, {Pak}. Bisa datang? {alumni}', [['Saya datang', 'Mereka berdiri semua waktu Anda masuk. Aneh, dan hangat.', { r: 8, s: 9, e: -4 }, 'ajar'], ['Titip salam, saya sedang istirahat', 'Kami kirim fotonya saja, {Pak}. Kursinya tetap kami sisakan.', { e: 4, r: 1 }, 'diri']], s => s.alumni.length > 3),
+];
+export const WISUDA = [
+  ['{Pak}, saya lulus!! 😭😭 Ibu saya nangis. Saya juga. Kucing saya bingung.', [['Selamat, {orang}! Saya bangga', 'Boleh saya cetak chat ini, {Pak}?', { s: 9, r: 4 }, 'ajar'], ['Selamat! Salam untuk keluargamu', 'Dibalas salam, dan rendang satu kotak.', { s: 7, r: 5 }, 'tolong']]],
+  ['Selesai juga, {Pak}. Toganya kebesaran, tapi senyumnya pas. Terima kasih sudah sabar.', [['Kamu yang sabar, {orang}', 'Saya baca ini sambil jalan ke panggung, {Pak}.', { s: 8, r: 5 }, 'jujur'], ['Jangan lupa main ke kampus', 'Saya tahu di mana gorengan terbaik, {Pak}. Pasti balik.', { s: 6, r: 5 }, 'ajar']]],
+  ['{Pak}, hari ini nama saya dipanggil. Saya hampir lupa berdiri.', [['Selamat datang di babak berikutnya', 'Babak berikutnya ada revisi juga, {Pak}?', { s: 8, r: 3 }, 'ajar'], ['Foto bersama, ya', 'Sudah saya siapkan tempat di tengah.', { s: 7, r: 6 }, 'diri']]],
 ];
 export const CHAT_S3 = [
 C('d1', 'promotor', 'Do you have a moment? I read your chapter on the train. Twice.', 'I read your chapter.', [['Yes! Was it readable?', 'The second time, yes. We are close.', { d: 5, s: 6 }, 'jujur'], ['Tomorrow morning?', 'Good. Bring coffee and an open mind.', { e: 3, d: 3 }, 'diri']]),
 C('d2', 'teman', 'Aku di perpustakaan lantai 3. Kursi sebelah kosong. Kita bisa diam bersama.', 'Kursi sebelahku kosong.', [['Aku ke sana', 'Tiga jam, empat kata. Produktif sekali.', { d: 6, r: 5, e: -3 }, 'ambisi'], ['Hari ini mau istirahat', 'Istirahatkan aku sekalian.', { e: 8, r: 1 }, 'diri']]),
 C('d3', 'raka', 'Printer kampus sudah diganti. Kami adakan upacara kecil. Kamu disebut dalam doa.', 'Printer kampus sudah diganti.', [['Turut berbahagia untuk printernya', 'Dina menangis haru. Mungkin karena tinta.', { s: 8, r: 5 }, 'jujur'], ['Titip salam untuk semuanya', 'Salam balik. Pulanglah sebagai doktor.', { s: 7, r: 6 }, 'rumah']]),
-C('d4', 'nabila', '{Pak}, kelas kami sekarang diajar dosen lain. Baik juga, tapi tidak pernah cerita soal cicak.', 'Kapan kembali mengajar, {Pak}?', [['Sebentar lagi. Cicaknya titip dulu', 'Cicaknya sudah beranak, {Pak}.', { s: 9 }, 'ajar'], ['Belajar yang rajin, saya juga sedang belajar', 'Semangat, sesama mahasiswa!', { s: 8, d: 2 }, 'jujur']]),
+C('d4', '@nabila', '{Pak}, kelas kami sekarang diajar dosen lain. Baik juga, tapi tidak pernah cerita soal cicak.', 'Kapan kembali mengajar, {Pak}?', [['Sebentar lagi. Cicaknya titip dulu', 'Cicaknya sudah beranak, {Pak}.', { s: 9 }, 'ajar'], ['Belajar yang rajin, saya juga sedang belajar', 'Semangat, sesama mahasiswa!', { s: 8, d: 2 }, 'jujur']]),
 C('d5', 'pas', 'Hari ini aku capek. Tidak perlu dijawab apa-apa. Cuma mau kamu tahu.', 'Capek.', [['Aku telepon sekarang', 'Kalian tidak banyak bicara. Tidak perlu.', { r: 10, s: 4, e: -2 }, 'rumah'], ['Kirim foto secangkir teh untuknya', 'Teh virtual. Lumayan hangat.', { r: 6, s: 3 }, 'rumah']], pas),
 C('d6', 'ibu', 'NAK DI SANA DINGIN TIDAK. PAKAI KAOS KAKI DUA', 'PAKAI KAOS KAKI', [['Sudah tiga lapis, Bu', 'BAGUS. IBU SUDAH PASANG JUGA BIAR SAMA', { r: 8, s: 9 }, 'rumah'], ['Video call sekarang', 'Kamera mengarah ke langit-langit. Suaranya hangat.', { r: 10, s: 8 }, 'rumah']], ibu),
 C('d7', 'teman', 'Temanku mundur dari program. Aku jadi berpikir macam-macam. Kamu baik-baik saja?', 'Kamu baik-baik saja?', [['Jujur, sedang berat. Kamu?', 'Sama. Besok jalan pagi, ya. Wajib.', { r: 8, s: 9 }, 'jujur'], ['Baik kok', 'Oke. Kalau berubah, aku di lantai 3.', { r: 1, s: -1 }, 'tunda']]),

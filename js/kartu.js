@@ -16,7 +16,8 @@ export async function buatKartu(d) {
   c.drawImage(await svgGambar(`<rect width="540" height="1920" fill="#1fb8a6"/><rect x="540" width="540" height="1920" fill="#ffc62e"/>${sinar(540, 760)}`, W, H, '0 0 1080 1920'), 0, 0); logo(c, 540, 190, .62);
   kotak(c, 70, 372, 940, 1330, 54, '#fff6e3', 12);
   c.save(); c.beginPath(); c.roundRect ? c.roundRect(76, 378, 928, 470, [48, 48, 0, 0]) : c.rect(76, 378, 928, 470); c.clip();
-  c.drawImage(await svgGambar(latar(d.tmp || 'ruang') + (d.pemain ? `<g transform="translate(200 122) scale(.42)">${wajah(d.pemain, d.eks || 'senang')}${d.toga ? toga : ''}</g>` : ''), 928, 470, '0 0 400 202.6'), 76, 378, 928, 470); c.restore();
+  if (d.bingkai) c.drawImage(await svgGambar(`<rect width="400" height="203" fill="#efd9b0"/><path d="M130 -10 L270 -10 L330 210 H70Z" fill="#fff6c9"/><rect x="136" y="8" width="128" height="160" rx="8" fill="#d99a2b" stroke="${O}" stroke-width="5"/><rect x="146" y="18" width="108" height="140" rx="4" fill="#8fd3c6" stroke="${O}" stroke-width="3"/><clipPath id="kb"><rect x="147" y="19" width="106" height="138"/></clipPath><g clip-path="url(#kb)"><g transform="translate(200 100) scale(.3)">${wajah(d.pemain, d.eks)}${toga}</g></g><path d="M0 184 H400 V210 H0Z" fill="#b98a5b" stroke="${O}" stroke-width="4"/>`, 928, 470, '0 0 400 202.6'), 76, 378, 928, 470);
+  else c.drawImage(await svgGambar(latar(d.tmp || 'ruang') + (d.pemain ? `<g transform="translate(200 122) scale(.42)">${wajah(d.pemain, d.eks || 'senang')}${d.toga ? toga : ''}</g>` : ''), 928, 470, '0 0 400 202.6'), 76, 378, 928, 470); c.restore();
   c.fillStyle = O; c.fillRect(70, 845, 940, 11);
   let y = 938; if (d.sub) { tulis(c, d.sub, 540, y, 840, 38, 46, '#8a5a2b', 'Baloo', 1); y += 74; } y = tulis(c, d.judul, 540, y + 10, 860, 74, 80, O, 'Lilita', 3) + 12;
   y = tulis(c, d.kata, 540, y, 850, d.pilihan ? 38 : 42, d.pilihan ? 47 : 54, '#4a3a5e', 'Baloo', d.pilihan ? 4 : d.angka ? 5 : 9) + 18;

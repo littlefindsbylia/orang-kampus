@@ -28,3 +28,11 @@ Naik versi: ubah `VERSION` di `js/data.js` dan `CACHE` di `sw.js`.
 
 ## Lisensi aset
 Gambar, musik, dan bunyi dibuat dengan kode untuk gim ini. Huruf Lilita One dan Baloo 2 berlisensi SIL Open Font License (lihat `fonts/`).
+
+## Rilis 1.1
+
+- `js/orang.js` angkatan mahasiswa, alumni, rahasia, dan bantuan (Buku Orang)
+- `js/pekan.js` kabar pekan, urutan kegiatan, janji, fokus semester, latar belakang
+- `js/momen.js` Momen Besar tiga ronde
+- `js/tambahan.js` cerita laci Bu Ratih, dua anak, latar belakang, cuplikan semester depan
+- `node tools/uji_orang.mjs 300` memastikan mahasiswa yang lulus tidak kembali sebagai mahasiswa dan cuplikan selalu terjadi
