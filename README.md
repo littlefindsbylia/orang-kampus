@@ -1,1 +1,30 @@
-# orang-kampus
+# Orang Kampus
+
+Simulator kehidupan kampus untuk HP, tablet, dan laptop. Mulai sebagai dosen baru, hadapi dilema dari pekan ke pekan, dan coba sampai guru besar.
+Gratis, dimainkan di peramban. created by [@littlefindsbylia](https://www.instagram.com/littlefindsbylia/)
+
+Semua tokoh, kampus, dan kejadian adalah rekaan.
+
+## Menerbitkan
+1. Settings → Pages → Deploy from a branch → `main` / `(root)` → Save.
+2. Tambahkan catatan DNS CNAME `kampus` ke `littlefindsbylia.github.io`, lalu isi Custom domain `kampus.littlefindsbylia.my.id`.
+3. Isi `CONFIG.gaId` di `js/data.js` dengan ID Google Analytics 4. Selama kosong, tidak ada yang dicatat.
+
+## Susunan berkas
+- `js/cerita.js`: kejadian, chat, dan masa S3. **Dilema baru cukup ditambah di sini.**
+- `js/harian.js`: Kasus Hari Ini (tambahkan kasus di akhir daftar; menambah kasus mengubah urutan tanggal).
+- `js/data.js`: angka, jenjang, jabatan, akhir kisah, lencana, dan tautan.
+- `js/inti.js`: aturan main, tanpa gambar dan suara.
+- `js/gambar.js`, `js/logo.js`: semua gambar, digambar dengan kode.
+- `js/main.js`: layar dan alur. `js/kartu.js`: kartu bagikan. `js/simpan.js`: simpanan dan kode cadangan.
+- `js/audio.js`, `audio/`: musik dan bunyi, dibuat `tools/buat_suara.py`.
+
+## Menguji
+- `node tools/sim.mjs 200`: keseimbangan dengan tiga gaya bermain.
+- `node tools/uji_simpan.mjs`: simpanan dan kode cadangan.
+- Ikon dan gambar pratinjau: `python3 -m http.server 8130`, lalu `python3 tools/buat_ikon.py`.
+
+Naik versi: ubah `VERSION` di `js/data.js` dan `CACHE` di `sw.js`.
+
+## Lisensi aset
+Gambar, musik, dan bunyi dibuat dengan kode untuk gim ini. Huruf Lilita One dan Baloo 2 berlisensi SIL Open Font License (lihat `fonts/`).
